@@ -81,6 +81,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .pop::after{content:"";position:absolute;left:var(--ax,50%);width:10px;height:10px;background:inherit;border:inherit;transform:translateX(-50%) rotate(45deg)}
 .pop.below::after{top:-6px;border-right:0;border-bottom:0}
 .pop.above::after{bottom:-6px;border-left:0;border-top:0}
+.pop.tall{overflow-y:auto;overscroll-behavior:contain}.pop.tall::after{display:none}
 .pop h3{font-family:var(--f-display);font-weight:800;font-size:17px;margin:0;text-wrap:balance;padding-right:18px}
 .pop .sub{color:var(--muted);font-size:12px;margin:1px 0 6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .pop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0}
@@ -108,6 +109,14 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .aimb{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
 .pill.ok{color:var(--ok)}.pill.bad{color:var(--danger)}.pill.mid{color:var(--accent)}
 .pips{color:var(--accent);letter-spacing:1px;font-size:11px}
+.prod{margin:4px 0 6px;display:grid;gap:2px}
+.prod .ph{font-size:11px;color:var(--muted);margin-bottom:1px}
+.prod .pr{display:grid;grid-template-columns:auto auto 1fr;column-gap:8px;align-items:baseline;font-size:12px;padding:2px 6px;border-radius:5px;color:var(--muted)}
+.prod .pr b{text-align:right;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.prod .pr i{grid-column:1/-1;font-style:normal;font-size:11px;text-align:right}
+.prod .pr em{font-style:normal;font-size:10px;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:0 5px;margin-left:2px}
+.prod .pr.cur{background:var(--panel-2);color:var(--text)}
+.prod .pr.cur b{color:var(--accent)}
 
 .buildbar{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;display:flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 8px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .buildbar .lbl{font-size:11px;color:var(--muted);margin-left:6px}
@@ -196,6 +205,62 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .me-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
 .me-dot.on{background:var(--accent);animation:svpulse 1s ease-in-out infinite}
 .me-dot.bad{background:var(--danger)}
+/* Spielstände (v3.5.0) */
+.sl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0}
+.sl>img,.sl>.sl-img{width:96px;height:72px;border-radius:6px;display:block;grid-row:span 2;border:1px solid var(--line);box-sizing:border-box;object-fit:cover;background:repeating-linear-gradient(45deg,rgba(127,127,127,.13) 0 6px,transparent 6px 12px)}
+.sl-t{display:flex;flex-direction:column;font-size:13px;line-height:1.35;min-width:0}
+.sl-t span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-t small{color:var(--muted);font-size:11.5px}
+.sl-b{display:flex;gap:6px;flex-wrap:wrap;grid-column:2}
+.sl-b:empty{display:none}
+.sl.run{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.sl.empty .sl-t span{font-style:italic}
+.sl.asking{border-color:var(--accent)}
+.sl-q{grid-column:1/-1;font-size:13px;border-top:1px dashed var(--line);padding-top:7px}
+.sl-q .me-act,.sl-ask .me-act{margin-top:8px}
+.sl-ask{background:var(--panel-2);border:1px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:13px;margin:8px 0}
+.btn.file{position:relative;overflow:hidden;cursor:pointer;display:inline-flex;align-items:center}
+.btn.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.btn.file:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.btn.danger-f{background:var(--danger);border-color:var(--danger);color:#fff;font-weight:600}
+.me-p.ok{color:var(--ok)}.me-p.ok:empty{display:none}
+/* Neue Welt (v3.5.0) */
+.nw{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;align-items:start}
+.nw-prev canvas{width:240px;height:180px;display:block;border-radius:8px;border:1px solid var(--line)}
+.nw-leg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.nw-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.nw-leg i.g{background:rgb(118,158,82)}.nw-leg i.w{background:rgb(50,92,48)}.nw-leg i.f{background:rgb(150,152,148)}.nw-leg i.s{background:rgb(70,120,160)}.nw-leg i.m{background:#e3b04b;border:1.5px solid #fff6d8;border-radius:50%}
+.nw-share{font-size:12px;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.nw-l{font-size:12px;color:var(--muted)}
+.nw-seed{display:flex;gap:6px;margin:3px 0 2px}
+.nw-seed input{flex:1;min-width:0;font:inherit;font-size:16px;background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.nw-hint{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
+.dlg .card.wide{width:min(740px,100%)}
+.nw-types{display:grid;gap:5px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.nw-t{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:baseline;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:pointer;font-size:13px}
+.nw-t input{grid-row:span 2;margin:0;accent-color:var(--accent)}
+.nw-t span{grid-column:2;color:var(--muted);font-size:12px;line-height:1.35}
+.nw-t.on{border-color:var(--accent)}
+.nw-warn{margin-top:12px}
+/* Einführung (v3.5.0) */
+.tut{position:absolute;right:12px;top:12px;width:min(330px,calc(100% - 24px));box-sizing:border-box;background:color-mix(in srgb,var(--panel) 97%,transparent);border:1px solid var(--accent);border-radius:12px;padding:9px 12px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:6;font-size:13px;line-height:1.45}
+.tut h4{font-family:var(--f-display);font-weight:800;font-size:16px;margin:6px 0 3px}
+.tut p{margin:0 0 4px}
+.tu-top{display:flex;align-items:center;gap:2px}
+.tu-n{flex:1;font-size:11px;color:var(--muted)}
+.tu-x{background:none;border:0;color:var(--muted);font-size:17px;line-height:1;padding:2px 6px;border-radius:6px;min-width:30px;min-height:30px}
+.tu-x:hover{color:var(--text);background:var(--panel-2)}
+.tu-bar{height:3px;background:var(--panel-2);border-radius:2px;margin-top:3px;overflow:hidden}.tu-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.tu-act{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+.tu-ok{color:var(--ok);font-weight:600}
+.tut.mini{width:auto;max-width:calc(100% - 24px);padding:0;border-radius:999px}
+.tu-pill{background:none;border:0;color:var(--text);font-size:12px;padding:7px 13px;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.tut-hi{outline:2px solid var(--accent)!important;outline-offset:2px;animation:tuhi 1.2s ease-in-out infinite}
+@keyframes tuhi{50%{outline-color:transparent;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 28%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tut-hi{animation:none}.tu-bar i{transition:none}}
+@media (max-width:600px){.tut{right:8px;left:8px;width:auto;top:auto;bottom:8px;max-height:58%;overflow:auto}.tut.mini{left:auto}}
+@media (max-width:600px){.nw{grid-template-columns:minmax(0,1fr)}.nw-prev canvas{width:100%;height:auto;aspect-ratio:4/3}}
+@media (max-width:440px){.sl{grid-template-columns:72px minmax(0,1fr)}.sl>img,.sl>.sl-img{width:72px;height:54px}}
 .me-dot.no{background:var(--muted)}
 .gate-quick .gate-msg{margin:0 0 6px;text-align:center}
 .me-p.bad{color:var(--danger)}.me-p.bad:empty{display:none}
@@ -225,7 +290,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 
 <div class="app">
   <header class="top">
-    <div class="brand"><h1>Lichtung</h1><button class="ver" id="verBtn" title="Versionen und Änderungen">v</button><button class="ver" id="helpBtn" title="So wird gespielt">?</button><button class="ver" id="logBtn" title="Dorfchronik: was bisher geschah">Chronik</button><button class="ver" id="fsBtn" title="Vollbild an oder aus (Taste V)">Vollbild</button><button class="who" id="whoBtn" type="button" hidden></button></div>
+    <div class="brand"><h1>Lichtung</h1><button class="ver" id="verBtn" title="Versionen und Änderungen">v</button><button class="ver" id="helpBtn" title="So wird gespielt">?</button><button class="ver" id="logBtn" title="Dorfchronik: was bisher geschah">Chronik</button><button class="ver" id="slotBtn" title="Spielstände: speichern, laden, als Datei sichern">Spielstände</button><button class="ver" id="fsBtn" title="Vollbild an oder aus (Taste V)">Vollbild</button><button class="who" id="whoBtn" type="button" hidden></button></div>
     <div class="res" id="res"></div>
     <div class="stat" id="clock"></div>
     <div class="stat" id="pop"></div>
@@ -253,8 +318,21 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
    VERSION & ÄNDERUNGEN
    Bei jeder neuen Version: VERSION erhöhen und oben in CHANGELOG eintragen.
    ===================================================================== */
-const VERSION = '3.4.1';
+const VERSION = '3.5.0';
 const CHANGELOG = [
+  { version:'3.5.0', date:'07.12.2026', changes:[
+    'Wege abreißen Feld für Feld: Mit dem Werkzeug Abreißen die Maustaste gedrückt halten und über Wege, Brücken oder Mauern ziehen. Die markierten Felder werden rot mit Kreuz angezeigt, daneben steht, wie viele es sind, beim Loslassen sind sie weg. Am Handy geht es genauso mit dem Finger.',
+    'Die Karte eines Weges hat jetzt „Nur dieses Feld abreißen“ neben „Abschnitt abreißen“, und nach dem Abreißen sagt eine Meldung, wie viele Wegfelder, Brückenfelder oder Mauerstücke weg sind.',
+    'Tag und Alter passen zusammen: Alle werden jetzt gemeinsam beim Tageswechsel um 6 Uhr älter, um 6 Jahre, statt unmerklich mitten am Tag. Eine Morgenmeldung sagt, wer jetzt arbeiten kann, wer in Rente geht und wer in der Nacht gestorben ist. Wie oft Kinder kommen, bleibt wie bisher.',
+    'Ertrag am Tag in jeder Betriebskarte: Für jede Ausbaustufe steht, wie viel der Betrieb am Tag schafft und wie viel er dafür braucht, die jetzige Stufe ist hervorgehoben. Die Schätzung rechnet mit den Arbeitsschritten, den echten Laufwegen dieses Betriebs und der Ausbildung der Arbeiter; im Testspiel lag sie meist innerhalb von 15 % der echten Lieferungen.',
+    'Neu in der Betriebskarte: „Geliefert heute und gestern“, beim Förster die gepflanzten Bäume. Beim Aufwerten steht gleich dabei, wie viel der Betrieb danach am Tag schafft.',
+    'Spielstände: Oben gibt es den Knopf „Spielstände“. Angemeldet hast du fünf Speicherplätze zusätzlich zum Dorf, das sich von selbst speichert, jeder mit kleiner Landkarte, Tag, Einwohnern und Uhrzeit. Laden, Überschreiben und Löschen fragen vorher nach.',
+    'Dorf als Datei: „Als Datei herunterladen“ sichert das laufende Dorf, „Datei öffnen“ holt es zurück, auch auf einem anderen Gerät oder in der Fassung für die eigene Webseite. Fremde Dateien werden geprüft; lässt sich eine nicht spielen, bleibt das alte Dorf.',
+    'Neue Welt würfelt jetzt wirklich eine neue Welt, statt die laufende neu zu erzeugen. Im Fenster wählst du die Landschaft: Gemischt (wie bisher), Waldland, Seenplatte, Bergland, Flusstal mit einem breiten Fluss oder Offene Heide. Eine Vorschaukarte zeigt die Welt vorher, mit den Anteilen von Wald, Fels, Wasser und Wiese. Bei allen neuen Landschaften liegen genug Wald und Fels nah an der Dorfmitte.',
+    'Mehr Namen für neue Welten, und gleicher Name mit gleicher Landschaft ergibt immer dieselbe Welt. Bestehende Welten und Spielstände bleiben genau so, wie sie waren.',
+    'Einführung Schritt für Schritt: Beim ersten Spiel zeigt ein kleines Fenster in 13 Schritten das Wichtigste, hebt die passenden Knöpfe hervor und markiert Gebäude auf der Karte. Wer den Schritt erledigt, kommt von selbst weiter. Einklappen, Zurück, Überspringen und Beenden gehen jederzeit, unter „?“ startet sie neu.',
+    'Ein Klick in den offenen Hof eines U- oder L-Gebäudes wählt jetzt das Gebäude. Lange Gebäudekarten lassen sich scrollen, statt unten abgeschnitten zu werden.'
+  ]},
   { version:'3.4.1', date:'07.12.2026', changes:[
     'Fassung für eine eigene Webseite: Lichtung gibt es jetzt auch als ZIP zum Hochladen, zum Beispiel bei Netlify. Dort liegen Konten und Dörfer im Browser des Spielers auf seinem Gerät, und die Anmeldung erscheint sofort. Die Schriften liegen mit in der ZIP, die Seite lädt nichts von fremden Servern.',
     'Ohne Claude heißt es jetzt schlicht „Konten liegen in diesem Browser auf diesem Gerät“, und die Kontokarte sagt dazu, dass gelöschte Browserdaten Konto und Dorf mitnehmen.'
@@ -519,6 +597,7 @@ const CONFIG = {
   // Weg ziehen: turn = so viele Felder Umweg ist eine Kurve wert (größer = weniger Kurven), margin = so weit darf der Weg seitlich ausweichen
   roadDrag:{ turn:12, margin:14 },
   schedule:{ wake:5, lunch:12, lunchEnd:13, sleep:22 },   // Uhrzeiten: Arbeitsbeginn, Mittagessen, Feierabend
+  prod:{ day:0.9, walk:0.6, pause:2 },   // Produktionsanzeige (v3.5.0): Anteil der Arbeitsstunden, der wirklich bei der Arbeit ist (Rest: Heimweg, Mittag); Laufzeit je Gang im Verhältnis zur Arbeit, solange nichts gemessen ist; Verschnaufen je Gang in Sekunden
   // Wege und Lager: preferSpecial = Umweg (in Laufkosten, Wiese 1 je Feld), den ein Träger für das passende Speziallager in Kauf nimmt;
   // oneStop = Umweg, den er in Kauf nimmt, um alle Zutaten in einem Lager zu bekommen; wallCheck = Felder um einen Bauplatz, in denen geprüft wird, ob er Eingänge zubaut
   logistics:{ preferSpecial:8, oneStop:6, wallCheck:10 },
@@ -560,7 +639,16 @@ const CONFIG = {
     { key:'fels',   name:'Fels',   cost:Infinity },
     { key:'wasser', name:'Wasser', cost:Infinity }
   ],
-  gen:{ water:0.34, rock:0.66, forest:0.53, treeWood:[1,1], rockStone:[1,2] },
+  gen:{ water:0.34, rock:0.66, forest:0.53, treeWood:[1,1], rockStone:[1,2],
+        // Landschaften (v3.5.0): 'gemischt' ist die bisherige Welt. Die anderen verschieben die Schwellen (rockE: ab welcher Höhe Fels entsteht);
+        // Flusstal bekommt einen Fluss. Außer bei 'gemischt' liegen immer genug Wald und Fels nah an der Dorfmitte (near: Umkreis und Mindestzahl Felder).
+        types:{ gemischt:  { name:'Gemischt', desc:'Wald, Wiesen, Felsen und ein paar Seen, wie bisher.' },
+                waldland:  { name:'Waldland', water:0.31, forest:0.44, desc:'Dichter Wald mit wenigen Lichtungen. Viel Holz, aber erst roden.' },
+                seenplatte:{ name:'Seenplatte', water:0.42, rockE:0.47, desc:'Viele Seen und Buchten. Reichlich Fisch, oft braucht es Brücken.' },
+                bergland:  { name:'Bergland', water:0.30, rock:0.58, rockE:0.36, forest:0.55, desc:'Felsen, Stein und Erz in Hülle und Fülle, wenig Wasser.' },
+                flusstal:  { name:'Flusstal', water:0.30, river:true, desc:'Ein breiter Fluss zieht durchs Land, mit Wiesen am Ufer.' },
+                heide:     { name:'Offene Heide', water:0.31, rock:0.68, forest:0.62, desc:'Weites Wiesenland, Wald nur in Inseln. Viel Bauplatz, Holz ist knapper.' } },
+        near:{ r:34, wald:140, fels:24 } },
   start:{ stock:{ holz:45, stein:20, bretter:10, getreide:0, mehl:0, brot:12, fleisch:6, fisch:0 } },
   // Wildtiere: Herden ziehen umher und tauchen nach und nach neu auf
   // Große Herden ziehen von Kartenrand zu Kartenrand, rasten unterwegs zum Grasen und verlassen die Karte wieder.
@@ -735,7 +823,7 @@ const CONFIG = {
   ],
   tools:{
     auswahl:{ name:'Auswählen', abbr:'↖', color:'#c9d3cc', desc:'Häuser und Männchen anklicken.' },
-    abriss: { name:'Abreißen',  abbr:'✕', color:'#e8775f', desc:'Gibt die Hälfte der Baukosten zurück.' }
+    abriss: { name:'Abreißen',  abbr:'✕', color:'#e8775f', desc:'Anklicken, oder über Wege ziehen für viele Felder.' }
   },
   hotkeys:{  auswahl:'Esc', abriss:'X', weg:'1', wohnhaus:'2', lager:'3', holzfaeller:'4', steinbruch:'5', jagdhuette:'6', bauernhof:'7', saegewerk:'8', muehle:'9', baeckerei:'0', bruecke:'B', fischerhuette:'F', mauer:'M', wachturm:'T', kaserne:'K' }
 };
@@ -770,22 +858,44 @@ const T_GRAS=0, T_WALD=1, T_FELS=2, T_WASSER=3;
 const TERR_INDEX = Object.fromEntries(CONFIG.terrain.map((t,i)=>[t.key,i]));
 let G = null;
 
-function newGame(seed){
-  const {w,h}=CONFIG.map, N=w*h;
-  const rng=Rand.make(Rand.seedFrom(seed));
-  G={ seed, w, h, terrain:new Uint8Array(N), amount:new Uint8Array(N), shade:new Float32Array(N), road:new Uint8Array(N), bridge:new Float32Array(N), bridgeQ:[], fullT:{}, occ:new Int32Array(N),
-      buildings:new Map(), nextId:1, workers:[], reserved:new Set(), time:0, speed:1, paused:false, nameIdx:Rand.int(rng,0,99),
-      recent:[], saplings:new Map(), stumps:new Set(), staffDirty:true, herds:[], carcasses:[], arrows:[], people:[], pid:1, immT:30, pairT:0, moveT:0, tier:0, built:new Set(), unlocked:new Set(), freshAt:{}, wildT:0, heap:new Heap(N*4), dist:new Float64Array(N), prev:new Int32Array(N),
-      wall:new Uint8Array(N), wlv:new Uint8Array(N), whp:new Float32Array(N), rubble:new Map(), whit:new Map() };
-  const hN=fractal(rng,w,h,22*F), fN=fractal(rng,w,h,13*F), rN=fractal(rng,w,h,9*F), gc=CONFIG.gen;
+// Gelände aus dem Startwert (v3.5.0 ausgelagert, damit die Vorschau es ohne neues Spiel erzeugen kann). Für 'gemischt' bleibt die Reihenfolge der Zufallszahlen wie bisher.
+function genTerrain(seed,type){ const {w,h}=CONFIG.map, N=w*h, gc=CONFIG.gen, ty=gc.types&&Object.prototype.hasOwnProperty.call(gc.types,type)?type:'gemischt';
+  const L=Object.assign({ water:gc.water, rock:gc.rock, rockE:0.44, forest:gc.forest }, gc.types[ty]);
+  const rng=Rand.make(Rand.seedFrom(seed)), nameIdx=Rand.int(rng,0,99), terrain=new Uint8Array(N), amount=new Uint8Array(N), shade=new Float32Array(N);
+  const hN=fractal(rng,w,h,22*F), fN=fractal(rng,w,h,13*F), rN=fractal(rng,w,h,9*F);
   for(let y=0;y<h;y++) for(let x=0;x<w;x++){
     const i=y*w+x, e=hN(x,y), f=fN(x,y), r=rN(x,y);
     let t=T_GRAS;
-    if(e<gc.water) t=T_WASSER; else if(r>gc.rock && e>0.44) t=T_FELS; else if(f>gc.forest) t=T_WALD;
-    G.terrain[i]=t; G.shade[i]=rng();
-    if(t===T_WALD) G.amount[i]=Rand.int(rng,...gc.treeWood);
-    if(t===T_FELS) G.amount[i]=Rand.int(rng,...gc.rockStone);
+    if(e<L.water) t=T_WASSER; else if(r>L.rock && e>L.rockE) t=T_FELS; else if(f>L.forest) t=T_WALD;
+    terrain[i]=t; shade[i]=rng();
+    if(t===T_WALD) amount[i]=Rand.int(rng,...gc.treeWood);
+    if(t===T_FELS) amount[i]=Rand.int(rng,...gc.rockStone);
   }
+  if(ty!=='gemischt'){ const r2=Rand.make(Rand.seedFrom(seed+'|'+ty)), T={ w, h, terrain, amount };
+    if(L.river) carveRiver(T,r2);
+    ensureNear(T,r2,T_FELS,gc.near.fels); ensureNear(T,r2,T_WALD,gc.near.wald); }
+  return { rng, nameIdx, terrain, amount, shade, type:ty }; }
+// Flusstal: ein Fluss quer über die Karte, mit Abstand zur Dorfmitte, geschwungen und mal breiter, mal schmaler; am Ufer meist Wiese
+function carveRiver(T,r){ const {w,h,terrain,amount}=T, vert=r()<0.5, len=vert?h:w, across=vert?w:h, side=r()<0.5?-1:1;
+  const base=across*(0.5+side*(0.14+r()*0.06)), A1=5+r()*5, P1=110+r()*80, f1=r()*6.283, A2=2+r()*2.5, P2=40+r()*30, f2=r()*6.283, P3=50+r()*40, f3=r()*6.283;
+  for(let s=0;s<len;s++){ const c=base+A1*Math.sin(s/P1*6.283+f1)+A2*Math.sin(s/P2*6.283+f2), half=2.3+1.1*Math.sin(s/P3*6.283+f3);
+    for(let o=Math.floor(c-half-3);o<=Math.ceil(c+half+3);o++){ if(o<0||o>=across) continue; const x=vert?o:s, y=vert?s:o, i=y*w+x, dd=Math.abs(o+0.5-c);
+      if(dd<=half){ terrain[i]=T_WASSER; amount[i]=0; }
+      else if(dd<=half+2.2&&terrain[i]!==T_WASSER&&r()<0.8){ terrain[i]=T_GRAS; amount[i]=0; } } } }
+// Sorgt für genug Wald oder Fels im Umkreis der Dorfmitte: sonst ein Wäldchen oder eine Felsgruppe dazu
+function ensureNear(T,r,kind,min){ const {w,h,terrain,amount}=T, cx=w/2, cy=h/2, R=CONFIG.gen.near.r, gc=CONFIG.gen; let n=0;
+  for(let y=Math.max(0,Math.floor(cy-R));y<Math.min(h,cy+R);y++) for(let x=Math.max(0,Math.floor(cx-R));x<Math.min(w,cx+R);x++) if((x+0.5-cx)**2+(y+0.5-cy)**2<=R*R&&terrain[y*w+x]===kind) n++;
+  for(let k=0;k<8&&n<min;k++){ const a=r()*Math.PI*2, d=12+r()*10, bx=cx+Math.cos(a)*d, by=cy+Math.sin(a)*d, rad=kind===T_FELS?3.5+r()*1.5:5+r()*2.5;
+    for(let y=Math.floor(by-rad-2);y<=by+rad+2;y++) for(let x=Math.floor(bx-rad-2);x<=bx+rad+2;x++){ if(x<0||y<0||x>=w||y>=h) continue; const i=y*w+x;
+      if(Math.hypot(x+0.5-bx,y+0.5-by)>rad*(0.8+0.4*r())||terrain[i]===T_WASSER||terrain[i]===kind) continue;
+      terrain[i]=kind; amount[i]=kind===T_WALD?Rand.int(r,...gc.treeWood):Rand.int(r,...gc.rockStone); n++; } } }
+function newGame(seed,type){
+  const {w,h}=CONFIG.map, N=w*h, TG=genTerrain(seed,type);
+  const rng=TG.rng;
+  G={ seed, mapType:TG.type, w, h, terrain:TG.terrain, amount:TG.amount, shade:TG.shade, road:new Uint8Array(N), bridge:new Float32Array(N), bridgeQ:[], fullT:{}, occ:new Int32Array(N),
+      buildings:new Map(), nextId:1, workers:[], reserved:new Set(), time:0, speed:1, paused:false, nameIdx:TG.nameIdx,
+      recent:[], saplings:new Map(), stumps:new Set(), staffDirty:true, herds:[], carcasses:[], arrows:[], people:[], pid:1, immT:30, pairT:0, moveT:0, tier:0, built:new Set(), unlocked:new Set(), freshAt:{}, wildT:0, heap:new Heap(N*4), dist:new Float64Array(N), prev:new Int32Array(N),
+      wall:new Uint8Array(N), wlv:new Uint8Array(N), whp:new Float32Array(N), rubble:new Map(), whit:new Map() };
   G.war={ lanes:carveLanes(rng), zombies:[], queue:[], squads:[], sqId:1, sqN:0, dust:[], wdmg:new Set(), wave:0, next:null, plan:null, route:null, alarm:false, kills:0 };
   const zfp=footprint('zentrum'), spot=findSpot(zfp, w/2, h/2, 1) || findSpot(zfp, w/2, h/2, 0) || {x:(w/2|0)-1,y:(h/2|0)-1};
   if(!findSpot(zfp, w/2, h/2, 0)) forceClear(spot.x,spot.y,...DEF.zentrum.size);
@@ -865,6 +975,8 @@ function findPath(start, goals, pen){
   const path=[]; for(let c=best;c!==-1;c=prev[c]) path.push(c); path.reverse(); return { path, payload:goals.get(best), cost:dist[best] };
 }
 // Rein und raus nur am Tor: das Feld vor der Tür (Draw.doorOf wählt sie: am Weg, frei, mit Anschluss ans Dorf). Nur ohne freies Tor jedes freie Randfeld.
+// freies Feld im Umriss eines Gebäudes (Hof eines U, Ecke eines L): zu welchem Gebäude gehört es? Das kleinste gewinnt.
+function yardOf(x,y){ let best=0, ba=1e9; for(const b of G.buildings.values()) if(x>=b.x&&y>=b.y&&x<b.x+b.w&&y<b.y+b.h&&b.w*b.h<ba){ best=b.id; ba=b.w*b.h; } return best; }
 function gateOf(b){ const d=Draw.doorOf(b); if(!d) return -1; const D={N:[0,-1],S:[0,1],W:[-1,0],E:[1,0]}[d.dir], x=b.x+d.dx+D[0], y=b.y+d.dy+D[1]; return inB(x,y)?y*G.w+x:-1; }
 function access(b){ const g=gateOf(b); if(g>=0&&tileCost(g)<Infinity) return [g]; return ring(b.x,b.y,b.fp).filter(i=>tileCost(i)<Infinity); }
 // Zusammenhängende begehbare Fläche des Dorfs (um das Dorfzentrum). Neu berechnet, wenn Gebäude, Brücken oder Fels sich ändern.
@@ -1122,6 +1234,12 @@ function demolishAt(x,y){
   if(G.occ[i]){ if(G.occ[i]<0){ War.removeWall(i); if(UI.sel&&UI.sel.type==='m'&&UI.sel.i===i) UI.select(null); return; } demolish(G.buildings.get(G.occ[i])); return; }
   if(G.road[i]||G.bridge[i]){ G.road[i]=0; if(G.bridge[i]){ G.bridge[i]=0; netChanged(); const q=G.bridgeQ.indexOf(i); if(q>=0) G.bridgeQ.splice(q,1); } }
 }
+// Mehrere Felder auf einmal (Abreißen-Werkzeug mit gedrückter Maustaste über Wege, Brücken oder Mauern gezogen). Gebäude bleiben dabei stehen.
+function demolishTiles(list){ let r=0, br=0, m=0;
+  for(const i of list){ if(G.occ[i]<0&&G.wall[i]) m++; else if(G.occ[i]) continue; else if(G.bridge[i]) br++; else if(G.road[i]) r++; else continue; demolishAt(i%G.w,(i/G.w)|0); }
+  const parts=[]; if(r) parts.push(r+(r===1?' Wegfeld':' Wegfelder')); if(br) parts.push(br+(br===1?' Brückenfeld':' Brückenfelder')); if(m) parts.push(m+(m===1?' Mauerstück':' Mauerstücke'));
+  if(parts.length) UI.toast(parts.join(', ').replace(/, ([^,]*)$/,' und $1')+' abgerissen.',true,true);
+  if(UI.sel&&(UI.sel.type==='r'||UI.sel.type==='m')&&!G.road[UI.sel.i]&&!G.wall[UI.sel.i]) UI.select(null); return r+br+m; }
 function demolish(b){
   if(!b) return; if(b.def.placeable===false){ UI.toast(b.def.name+' kann nicht abgerissen werden'); return; }
   const target=byDistance(storages().filter(s=>s.id!==b.id), b.x, b.y)[0];
@@ -1376,7 +1494,7 @@ function arrive(w,b){
     case 'toStorage': {
       const s=G.buildings.get(w.target);
       if(!s||s.state!=='fertig'){ goStorage(w); break; }
-      for(const k of Object.keys(w.carry)){ const put=Math.min(w.carry[k],space(s,k)); s.inv[k]=(s.inv[k]||0)+put; w.carry[k]-=put; if(!w.carry[k]) delete w.carry[k]; }
+      for(const k of Object.keys(w.carry)){ const put=Math.min(w.carry[k],space(s,k)); s.inv[k]=(s.inv[k]||0)+put; w.carry[k]-=put; if(!w.carry[k]) delete w.carry[k]; logOut(b,k,put); }
       if(Object.keys(w.carry).length){ goStorage(w); break; }   // Rest ins nächste Lager mit Platz
       w.carry=null; w.carryAnimal=null; w.hare=false; w.delivered=true;
       if(w.quit||b.off){ b.stats.cycles++; b.stats.dist+=w.walked; w.walked=0; quitJob(w); break; }   // angehalten: abgeliefert, jetzt frei
@@ -1427,7 +1545,7 @@ function timerDone(w,b){
         else if(j.type==='gather'&&w.phase==='working'&&w.step===1&&!j.fish) takeResource(w.target);   // Baum fällt / Block bricht los
         break; }
       if(j.type==='plant'){ G.reserved.delete(w.target);
-        if(plantable(w.target,true)){ G.saplings.set(w.target,{t:G.time,st:0}); G.stumps.delete(w.target); Render.bake(w.target); b.stats.planted=(b.stats.planted||0)+1; }
+        if(plantable(w.target,true)){ G.saplings.set(w.target,{t:G.time,st:0}); G.stumps.delete(w.target); Render.bake(w.target); b.stats.planted=(b.stats.planted||0)+1; logOut(b,'baum',1); }
         w.load=Math.max(0,(w.load||0)-1);
         if(w.load>0){ const r=findPath(wTile(w), plantGoals(b,w.aim?aimOf(w,b):{x:w.x,y:w.y,r:3*F}), plantPen);
           if(r){ w.target=r.payload; G.reserved.add(r.payload); walk(w,r,'toPlant'); w.status='Geht zur nächsten Pflanzstelle ('+(j.carry-w.load)+'/'+j.carry+')'; break; } }
@@ -1465,6 +1583,35 @@ function replan(w,b){
   else goHome(w,b);
 }
 function timeCat(w){ if(w.phase==='inHouse'||w.phase==='toHouse') return null; if(w.path) return 'walk'; if(w.phase==='working'||w.phase==='producing'||w.phase==='snaring') return 'work'; return 'wait'; }
+// Produktion (v3.5.0): Lieferbuch je Tag und Schätzung je Ausbaustufe
+function logOut(b,k,n){ if(!(n>0)) return; const d=dayNow(); let o=b.out;
+  if(!o||o.d!==d) o=b.out={ d, n:{}, p:o&&o.d===d-1?o.n:{} };
+  o.n[k]=(o.n[k]||0)+n; }
+function outDays(b){ const o=b.out, d=dayNow(); if(!o) return { today:{}, yest:{} }; if(o.d===d) return { today:o.n, yest:o.p||{} }; if(o.d===d-1) return { today:{}, yest:o.n }; return { today:{}, yest:{} }; }
+function prodName(k,n){ return k==='baum'?(n===1?'Baum':'Bäume'):RES[k]?RES[k].name:k; }
+function prodText(o,approx){ const e=Object.entries(o||{}).filter(([,n])=>n>0); if(!e.length) return '';
+  return e.map(([k,n])=>{ const v=approx?(n<1?'unter 1':Math.round(n)):n; return (approx?'≈ ':'')+v+' '+prodName(k,approx?Math.round(n):n); }).join(' und '); }
+function prodBase(j){ if(!j||!j.steps) return null; const s=j.steps.reduce((a,q)=>a+q.t,0);
+  if(j.type==='process') return { B:s, out:j.output, inp:j.input||{} };
+  if(j.type==='gather') return { B:s*(j.carry||1), out:{ [j.output]:j.carry||1 }, inp:{} };
+  if(j.type==='plant') return { B:s*(j.carry||1), out:{ baum:j.carry||1 }, inp:{} };
+  return null; }
+function lvWorkers(b,L){ let n=b.def.job.slots||1; for(let k=0;k<L-1;k++){ const l=b.def.levels[k]; if(l&&l.workers) n=l.workers; } return n; }
+// Gänge am Tag je Arbeiter = Arbeitszeit am Tag / (Arbeit je Gang + Laufen je Gang + Verschnaufen). Laufen je Gang kommt aus der gemessenen Zeitverteilung dieses Betriebs.
+function prodEst(b){ const d=b.def, j=d.job; if(!j||b.state!=='fertig') return null; const base=prodBase(j); if(!base) return null;
+  const S=CONFIG.schedule, C=CONFIG.prod, T=CONFIG.dayLength*(S.sleep-S.wake-(S.lunchEnd-S.lunch))/24*C.day;
+  const ws=b.workers.filter(w=>!w.archer), f=w=>WL[w.level].work*(w.hungry?1.4:1)*moodMul(personOf(w));
+  const fAvg=ws.length?ws.reduce((a,w)=>a+f(w),0)/ws.length:1, kCur=buildingWorkMul(b), tm=b.tm, measured=!!(tm&&tm.work>15);
+  const walk=measured?tm.walk/tm.work*kCur*fAvg*base.B:base.B*C.walk;
+  const maxLv=1+(d.levels?d.levels.length:0), lv=[];
+  for(let L=1;L<=maxLv;L++){ const k=L>1?(d.levels[L-2].work||1):1, n=lvWorkers(b,L); let g=0;
+    for(let i=0;i<n;i++){ const fi=i<ws.length?f(ws[i]):1; g+=T/(walk+C.pause+k*fi*base.B); }
+    const sc=o=>Object.fromEntries(Object.entries(o).map(([q,v])=>[q,v*g]));
+    lv.push({ L, n, g, out:sc(base.out), inp:sc(base.inp) }); }
+  return { lv, measured, walk }; }
+function prodHtml(b,pe){ const maxLv=pe.lv.length, worker=b.key==='foerster'?'Förster':'Arbeiter';
+  return `<div class="prod" title="Schätzung aus den Arbeitsschritten, den Laufwegen dieses Betriebs${pe.measured?'':' (noch geschätzt, bis gemessen ist)'} und rund 16 Arbeitsstunden am Tag. Ohne Segen, mit satten Leuten."><div class="ph">Ertrag am Tag je Ausbaustufe${Object.keys(pe.lv[0].inp).length?', wenn genug Nachschub da ist':''}</div>`+
+    pe.lv.map(r=>`<div class="pr${r.L===b.level?' cur':''}"><span class="pips">${'★'.repeat(r.L)}${'☆'.repeat(maxLv-r.L)}</span><span>${r.n} ${worker}${r.L===b.level?' <em>jetzt</em>':''}</span><b>${prodText(r.out,true)}</b>${Object.keys(r.inp).length?`<i>braucht ${prodText(r.inp,true)}</i>`:''}</div>`).join('')+'</div>'; }
 function timeShare(m){ const s=m?m.walk+m.work+m.wait:0; if(s<20) return null; return { walk:Math.round(m.walk/s*100), work:Math.round(m.work/s*100), wait:Math.round(m.wait/s*100) }; }
 function updateWorker(w,dt){
   const b=G.buildings.get(w.b); if(!b) return;
@@ -1711,19 +1858,28 @@ const People = {
     h.moodT=Math.max(0,Math.min(100,t));
     for(const p of res){ p.moodT=h.moodT; p.faithT=faith; }
     // Kinder: Paar wohnt zusammen, Platz im Haus, satt und gut gelaunt
-    if(fed&&res.length<cap) for(const wf of res){ if(wf.sex!=='w'||!wf.partner||wf.age<P.fertile[0]||wf.age>P.fertile[1]||wf.age-wf.lastBirth<P.birthGap) continue;
+    if(fed&&res.length<cap) for(const wf of res){ if(wf.sex!=='w'||!wf.partner||wf.age<P.fertile[0]||wf.age>P.fertile[1]||G.time-(wf.lastBirthT!==undefined?wf.lastBirthT:-1e9)<P.birthGap/P.yearsPerDay*CONFIG.dayLength) continue;   // Abstand zwischen Geburten in Spielzeit (Alter zählt nur morgens weiter)
       const m=this.byId(wf.partner); if(!m||m.house!==h.id) continue;
-      if(Math.random()<P.birthChance*((wf.mood+m.mood)/200)){ const kid=this.add(Math.random()<0.5?'m':'w',0,h); kid.parents=[m.id,wf.id]; wf.lastBirth=wf.age; G.born=(G.born||0)+1;
+      if(Math.random()<P.birthChance*((wf.mood+m.mood)/200)){ const kid=this.add(Math.random()<0.5?'m':'w',0,h); kid.parents=[m.id,wf.id]; wf.lastBirth=wf.age; wf.lastBirthT=G.time; G.born=(G.born||0)+1;
         UI.toast(wf.name+' und '+m.name+' haben ein Kind bekommen: '+kid.name+'.',true); break; } } },
-  die(p,why){ G.died=(G.died||0)+1; if(p.w) releaseWorker(p.w); const q=p.partner&&this.byId(p.partner); if(q) q.partner=null;
+  morning(r,day){ const two=(a,one,many,n)=>a.length===1?a[0]+one:a.length===2?a[0]+' und '+a[1]+many:a.length+n+many, parts=[];
+    if(r.adult.length) parts.push(two(r.adult,' kann jetzt arbeiten',' können jetzt arbeiten',' junge Leute'));
+    if(r.retire.length) parts.push(two(r.retire,' geht in Rente',' gehen in Rente',' Leute'));
+    if(r.died.length) parts.push(two(r.died.map(d=>d.name+' ('+d.age+')'),' ist gestorben',' sind gestorben',' Alte'));
+    UI.toast(`Tag ${day} beginnt, alle sind ${P.yearsPerDay} Jahre älter`+(parts.length?': '+parts.join(', ')+'.':'.'),!r.died.length||r.adult.length>0,true); },
+  die(p,why,quiet){ G.died=(G.died||0)+1; if(p.w) releaseWorker(p.w); const q=p.partner&&this.byId(p.partner); if(q) q.partner=null;
     G.people.splice(G.people.indexOf(p),1); const h=G.buildings.get(p.house); if(h) h.residents=residentsOf(h).length;
-    UI.toast(p.name+' ist '+why+' mit '+Math.floor(p.age)+' Jahren gestorben.'); G.staffDirty=true; },
-  update(dt){ const yrs=dt/CONFIG.dayLength*P.yearsPerDay;
+    const msg=p.name+' ist '+why+' mit '+Math.floor(p.age)+' Jahren gestorben.'; if(quiet) UI.chron(msg,false); else UI.toast(msg); G.staffDirty=true; },
+  // Älter werden alle zusammen beim Tageswechsel um 6 Uhr (wie bisher P.yearsPerDay Jahre je Spieltag), damit Tag und Alter zusammenpassen.
+  // Dann gibt es eine Morgenmeldung: wer jetzt arbeiten kann, wer in Rente geht, wer gestorben ist.
+  update(dt){ const day=Math.floor(G.time/CONFIG.dayLength); if(G.ageDay===undefined) G.ageDay=day;
+    const steps=Math.max(0,day-G.ageDay), yrs=steps*P.yearsPerDay, rep=steps?{adult:[],retire:[],died:[]}:null; if(steps) G.ageDay=day;
     for(const p of G.people.slice()){ const was=p.age; p.age+=yrs; p.mood+=(p.moodT-p.mood)*Math.min(1,dt/P.moodSpeed); p.faith+=((p.faithT||0)-(p.faith||0))*Math.min(1,dt/P.faithSpeed);
       if(p.house===null||!isHome(G.buildings.get(p.house))){ p.house=null; p.moodT=Math.min(p.moodT,P.mood.base+P.mood.homeless); }
-      if(p.age>=p.life){ this.die(p,p.moodT<35?'nach schweren Zeiten':'friedlich'); continue; }
-      if(was<P.adult&&p.age>=P.adult) UI.toast(p.name+' ist jetzt erwachsen und kann arbeiten.',true);
-      if(p.job&&p.age>=P.retire&&was<P.retire){ if(p.w) releaseWorker(p.w); UI.toast(p.name+' geht mit '+P.retire+' in Rente.',true); } }
+      if(p.age>=p.life){ const why=p.moodT<35?'nach schweren Zeiten':'friedlich'; if(rep){ rep.died.push({name:p.name,age:Math.floor(p.age)}); this.die(p,why,true); } else this.die(p,why); continue; }
+      if(rep&&was<P.adult&&p.age>=P.adult){ rep.adult.push(p.name); UI.chron(p.name+' ist jetzt erwachsen und kann arbeiten.',true); }
+      if(rep&&p.job&&p.age>=P.retire&&was<P.retire){ if(p.w) releaseWorker(p.w); rep.retire.push(p.name); UI.chron(p.name+' geht mit '+P.retire+' in Rente.',true); } }
+    if(rep) this.morning(rep,day+1);
     // Freie Arbeitsplätze: nächster freier Erwachsener
     for(const b of G.buildings.values()){ if(!b.def.job||b.state!=='fertig'||b.workers.length>=slots(b)) continue;
       const cand=G.people.filter(p=>!p.job&&p.age>=P.adult&&p.age<P.retire).map(p=>{ const h=G.buildings.get(p.house); return [p,p.from?(p.from.x-b.x)**2+(p.from.y-b.y)**2:h?(h.x-b.x)**2+(h.y-b.y)**2:1e9]; }).sort((a,z)=>a[1]-z[1])[0];
@@ -2282,7 +2438,13 @@ const Render = {
           if(dr){ const D={N:[0,-1],S:[0,1],W:[-1,0],E:[1,0]}[dr.dir], gx=(pc.x+dr.dx+D[0]+0.5)*U, gy=(pc.y+dr.dy+D[1]+0.5)*U;
             c.save(); c.translate(gx,gy); c.rotate(Math.atan2(-D[1],-D[0])); c.fillStyle='rgba(255,236,190,.95)'; c.strokeStyle='rgba(60,40,10,.6)'; c.lineWidth=0.4;
             c.beginPath(); c.moveTo(2.8,0); c.lineTo(-1.6,-2.2); c.lineTo(-0.6,0); c.lineTo(-1.6,2.2); c.closePath(); c.fill(); c.stroke(); c.restore(); } } } }
+    if(Tut.on) Tut.mark(c,U,z,S);   // Einführung: Gebäude, um das es gerade geht
     if(hv && tool==='abriss'){ c.strokeStyle='#e8775f'; c.lineWidth=2/z/S; c.strokeRect(hv.x*U,hv.y*U,U,U); }
+    const rip=tool==='abriss'&&Input.drag&&Input.drag.rip;
+    if(rip){ const W=G.w; c.fillStyle='rgba(232,119,95,.5)'; c.strokeStyle='rgba(120,30,20,.75)'; c.lineWidth=1.2/z/S;
+      for(const i of rip.set){ const x=(i%W)*U, y=((i/W)|0)*U; c.fillRect(x,y,U+0.05,U+0.05); c.beginPath(); c.moveTo(x+U*0.28,y+U*0.28); c.lineTo(x+U*0.72,y+U*0.72); c.moveTo(x+U*0.72,y+U*0.28); c.lineTo(x+U*0.28,y+U*0.72); c.stroke(); }
+      if(hv){ const n=rip.set.size, fs=Math.max(4,11/z/S); c.font=`600 ${fs}px Inter,sans-serif`; const tx=n+(n===1?' Feld':' Felder'), tw=c.measureText(tx).width, bx=(hv.x+1.2)*U, by=(hv.y-0.4)*U;
+        c.fillStyle='rgba(30,41,37,.9)'; Draw.rr(c,bx-fs*0.4,by-fs*1.05,tw+fs*0.8,fs*1.45,fs*0.35); c.fill(); c.fillStyle='#f3ead6'; c.fillText(tx,bx,by); } }
     c.restore();
   },
   // Vorschau beim Mauer-Ziehen: neue Felder, Tore dort, wo die Mauer einen Weg kreuzt, und was das kostet
@@ -5366,6 +5528,7 @@ const UI = {
     const vb=document.getElementById('verBtn'); vb.textContent='v'+VERSION; vb.onclick=()=>this.showChangelog();
     document.getElementById('helpBtn').onclick=()=>this.showHelp();
     document.getElementById('logBtn').onclick=()=>this.showChronik();
+    document.getElementById('slotBtn').onclick=()=>Slots.show();
     document.getElementById('fsBtn').onclick=()=>this.fullscreen();
     document.getElementById('watch').onclick=e=>{ const a=e.target.closest('[data-w]'); if(!a||!G) return; if(a.dataset.w==='look') War.look(); else if(a.dataset.w==='call') War.call(); };
     document.addEventListener('fullscreenchange',()=>this.syncFs());
@@ -5384,7 +5547,7 @@ const UI = {
       const b=e.target.closest('.tool'); if(b) this.setTool(b.dataset.t); };
     document.getElementById('buildbar').onclick=e=>{ const b=e.target.closest('[data-bb]'); if(!b) return; if(b.dataset.bb==='rot') this.rotate(); else { this.roadLen=+b.dataset.n; this.syncBar(); } };
     const seedIn=document.getElementById('seed');
-    document.getElementById('newWorld').onclick=()=>{ const s=seedIn.value.trim()||randomSeed(); if(Save.ask(s)) return; seedIn.value=s; start(s); };
+    document.getElementById('newWorld').onclick=()=>{ const s=seedIn.value.trim(); World.show(s&&s!==G.seed?s:randomSeed()); };   // v3.5.0: würfelt eine neue Welt, statt die laufende neu zu erzeugen
     seedIn.onkeydown=e=>{ if(e.key==='Enter') document.getElementById('newWorld').click(); };
     const pop=document.getElementById('pop-card');
     pop.addEventListener('click',e=>{ const a=e.target.closest('[data-act]'); if(!a) return; const act=a.dataset.act;
@@ -5398,7 +5561,8 @@ const UI = {
       else if(act==='toH'){ const h=G.buildings.get(+a.dataset.h); if(h) this.select({type:'b',id:h.id}); }
       else if(act==='toP'){ const pp=People.byId(+a.dataset.p); if(pp&&pp.w) this.select({type:'w',id:pp.w.b,n:pp.w.slot}); }
       else if(act==='upR'&&this.sel&&this.sel.type==='r') upgradeRoad(this.sel.i);
-      else if(act==='demoR'&&this.sel&&this.sel.type==='r'){ for(const i of roadSegment(this.sel.i)){ G.road[i]=0; if(G.bridge[i]){ G.bridge[i]=0; netChanged(); } } this.select(null); }
+      else if(act==='demoR'&&this.sel&&this.sel.type==='r'){ const seg=roadSegment(this.sel.i); for(const i of seg){ G.road[i]=0; if(G.bridge[i]){ G.bridge[i]=0; netChanged(); } } this.select(null); UI.toast(seg.length+(seg.length===1?' Wegfeld':' Wegfelder')+' abgerissen.',true,true); }
+      else if(act==='demoR1'&&this.sel&&this.sel.type==='r'){ demolishTiles([this.sel.i]); this.select(null); }
       else if(act==='rebuild'&&b) War.rebuild(b);
       else if((act==='wantM'||act==='wantP')&&b) War.setWant(b,act==='wantP'?1:-1);
       else if(act==='power'&&b) setPower(b,!!b.off);
@@ -5484,6 +5648,7 @@ const UI = {
     this.openDlg(); },
   showHelp(){ const c=document.getElementById('dlgCard');
     c.innerHTML=`<button class="btn" style="float:right" data-close>Schließen</button><h3>So wird gespielt</h3>
+      <div class="me-act" style="margin:0 0 10px"><button class="btn go" data-tut>Einführung Schritt für Schritt starten</button></div>
       <ol><li>Anfangs kannst du nur wenig bauen. Neues wird <b>frei, sobald du etwas Passendes gebaut hast</b>: Der Holzfäller bringt Förster und Sägewerk, der Steinbruch Brunnen und Eisenmine, der Brunnen den Bauernhof, der Bauernhof Mühle, Brauerei und Schäferei, und so weiter. Oben im Baumenü steht, was du als Nächstes freischalten kannst. Mit den Einwohnern wächst die <b>Siedlungsstufe</b>: Weiler, Dorf, Marktflecken, Kleinstadt.</li>
       <li>Der <b>Holzfäller</b> rodet schon den Wald. Gerodete Felder werden Wiese und damit Bauplatz.</li>
       <li>Baue <b>Wege</b> zwischen Arbeit und Lager. Darauf laufen die Leute gut doppelt so schnell.</li>
@@ -5495,9 +5660,14 @@ const UI = {
       <li>Ab dem <b>Weiler</b> kommen alle zwei Nächte <b>Zombies</b> über die Schneisen aus Norden, Osten, Süden oder Westen. Um 17 Uhr melden Späher Zahl und Richtung, eine rote Linie zeigt ihren Weg. Baue eine <b>Eisenmine</b> am Fels und eine <b>Kaserne</b>: Sie bildet Bogenschützen aus, die zuerst die <b>Wachtürme</b> besetzen. Melden die Späher eine Welle, ziehen sie auf die Türme an der roten Linie. Ab 5 freien Schützen entsteht ein <b>Trupp</b>: anklicken und mit Rechtsklick hinschicken. <b>Mauern</b> zieht man wie Wege, über Wegen werden sie zu Toren. Oben links kannst du jederzeit eine <b>Probewelle</b> rufen.</li>
       <li>Wird etwas gerade nicht gebraucht, lege im Gebäude den Schalter <b>Betrieb</b> um: Die Leute liefern noch ab, was sie tragen, und gehen dann an freie Stellen. Holzfäller, Steinbrecher, Fischer, Förster und Jäger schickst du mit <b>Stelle zeigen</b> (oder Rechtsklick) in ein bestimmtes Gebiet ihres Reviers.</li>
       <li><b>Klick auf ein Haus</b>, um es aufzuwerten, oder <b>auf ein Männchen</b>, um es zum Gesellen oder Meister auszubilden.</li>
-      <li>Oben neben „Vollbild“ steht, wer spielt. Angemeldet speichert sich dein <b>Dorf</b> alle zwei Minuten von selbst und beim Abmelden, und nach dem nächsten Anmelden geht es dort weiter. Ein Klick auf deinen Namen zeigt „Jetzt speichern“ und „Abmelden“. Als Gast wird nichts gespeichert.</li></ol>`;
-    this.openDlg(); },
-  openDlg(){ const d=document.getElementById('dlg'); d.hidden=false; d.querySelector('[data-close]').onclick=()=>d.hidden=true; },
+      <li>Oben neben „Vollbild“ steht, wer spielt. Angemeldet speichert sich dein <b>Dorf</b> alle zwei Minuten von selbst und beim Abmelden, und nach dem nächsten Anmelden geht es dort weiter. Ein Klick auf deinen Namen zeigt „Jetzt speichern“ und „Abmelden“. Als Gast wird nichts gespeichert.</li>
+      <li>Unter <b>Spielstände</b> sicherst du dein Dorf zusätzlich auf einem von fünf <b>Speicherplätzen</b> und lädst es von dort wieder. Mit „Als Datei herunterladen“ nimmst du es mit, „Datei öffnen“ holt es zurück, auch auf einem anderen Gerät.</li>
+      <li><b>Neue Welt</b> würfelt eine neue Karte. Du wählst die Landschaft (Gemischt, Waldland, Seenplatte, Bergland, Flusstal, Offene Heide) und siehst vorher eine Vorschau. Gleicher Name und gleiche Landschaft ergeben immer dieselbe Welt.</li>
+      <li><b>Wege abreißen</b>: Mit dem Werkzeug Abreißen ein Wegfeld anklicken, oder die Maustaste gedrückt halten und über viele Felder ziehen. In der Karte eines Weges gibt es „Nur dieses Feld abreißen“ und „Abschnitt abreißen“.</li>
+      <li>Jeden <b>Morgen um 6 Uhr</b> beginnt ein neuer Tag, und alle werden zusammen ein paar Jahre älter. Die Morgenmeldung sagt, wer jetzt arbeiten kann und wer in Rente geht.</li>
+      <li>Die Karte eines Betriebs zeigt den <b>Ertrag am Tag</b> für jede Ausbaustufe und was heute und gestern geliefert wurde. So siehst du vor dem Ausbau, was er bringt.</li></ol>`;
+    this.openDlg(); const tb=c.querySelector('[data-tut]'); if(tb) tb.onclick=()=>{ document.getElementById('dlg').hidden=true; Tut.start(0); }; },
+  openDlg(){ const d=document.getElementById('dlg'); d.hidden=false; document.getElementById('dlgCard').classList.remove('wide'); d.querySelector('[data-close]').onclick=()=>d.hidden=true; },
   updateTop(){
     const t=totals(); for(const k of RES_KEYS){ const el=document.getElementById('r-'+k); el.querySelector('b').textContent=t[k]; el.classList.toggle('warn',(k==='fleisch'||k==='brot'||k==='fisch')&&t.brot+t.fleisch+t.fisch===0); }
     const pop=population(), jobs=jobCount(), kids=G.people.filter(p=>p.age<P.adult).length, open=jobs-G.workers.filter(w=>!w.quit).length;
@@ -5547,15 +5717,16 @@ const UI = {
     else if(this.sel.type==='w'&&b.workers[this.sel.n||0]){ const w=b.workers[this.sel.n||0], vis=workerVisible(w), sp=War.showPos(w)||w; const wx=vis?sp.x*T:(b.x+b.w/2)*T, wy=vis?sp.y*T:(b.y+b.h/2)*T;
       const p=Render.toScreen(wx,wy-14), q=Render.toScreen(wx,wy+8); ax=p.x; top=p.y; bottom=q.y; }
     else { const p=Render.toScreen((b.x+b.w/2)*T,b.y*T-4), q=Render.toScreen((b.x+b.w/2)*T,(b.y+b.h)*T+2); ax=p.x; top=p.y; bottom=q.y; }
-    const W=el.offsetWidth, H=el.offsetHeight, vw=Render.vw, vh=Render.vh;
+    const vw=Render.vw, vh=Render.vh, tall=el.scrollHeight+2>vh-12; el.style.maxHeight=tall?(vh-12)+'px':'';   // v3.5.0: lange Karten scrollen statt unten abgeschnitten zu werden
+    const W=el.offsetWidth, H=tall?vh-12:el.offsetHeight;
     const left=Math.max(10,Math.min(vw-W-10,ax-W/2)); let y, cls;
     if(top-H-10>=6){ y=top-H-10; cls='above'; } else { y=Math.min(vh-H-6,bottom+10); cls='below'; }
-    el.style.left=left+'px'; el.style.top=Math.max(6,y)+'px'; el.className='pop '+cls;
+    el.style.left=left+'px'; el.style.top=Math.max(6,y)+'px'; el.className='pop '+cls+(tall?' tall':'');
     el.style.setProperty('--ax',Math.max(14,Math.min(W-14,ax-left))+'px');
   },
   buildingHtml(b){
     if(b.state==='ruine') return this.ruinHtml(b);
-    const d=b.def, rows=[]; let pill;
+    const d=b.def, rows=[]; let pill, pe=null, prod='';
     if(b.state==='bau') pill=`<span class="pill mid">Im Bau ${Math.floor(100*b.progress/d.buildTime)} %</span>`;
     else if(d.job&&d.job.type==='barracks'){ const nA=b.workers.filter(q=>q.archer).length, nR=b.workers.length-nA; pill=b.workers.length?`<span class="pill ok">${nA} ${nA===1?'Schütze':'Schützen'}${nR?' · '+nR+' in Ausbildung':''}</span>`:'<span class="pill bad">Noch keine Rekruten</span>'; }
     else if(d.posts){ const on=G.workers.filter(q=>q.archer&&q.post===b.id).length; pill=on?`<span class="pill ok">${on} von ${lvVal(b,'posts')} Schützen</span>`:'<span class="pill bad">Unbesetzt</span>'; }
@@ -5579,6 +5750,8 @@ const UI = {
       rows.push(j.type==='process'?['Kette',(Object.keys(j.input).length?itemsText(j.input)+' → ':'')+itemsText(j.output)]:j.type==='plant'?['Pflanzt',j.carry+' junge Bäume pro Gang, nach etwa '+CONFIG.forest.grow+' Tag ist es Wald']:['Ertrag','1 '+RES[j.output].name+' pro Gang']);
       { const ts=timeShare(b.tm); rows.push(['Arbeitszeit', ts?`Laufen ${ts.walk} % · Arbeiten ${ts.work} % · Warten ${ts.wait} %`:'noch zu kurz in Betrieb']); }
       rows.push(['Ø Laufweg', b.stats.cycles?(b.stats.dist/b.stats.cycles).toFixed(1)+' Felder ('+b.stats.cycles+' Gänge)':'noch keine Lieferung']);
+      { const od=outDays(b), t=prodText(od.today), y=prodText(od.yest); rows.push([j.type==='plant'?'Gepflanzt am Tag':'Geliefert', 'heute '+(t||'noch nichts')+(y?' · gestern '+y:'')]); }
+      pe=prodEst(b); if(pe) prod=prodHtml(b,pe);
       if(j.input&&Object.keys(j.input).length) rows.push(['In der Werkstatt', b.held&&Object.keys(b.held).length?itemsText(b.held)+' bereit':'keine Zutaten bereit']);
       if(j.type==='plant'){ this.route=null; const r2=j.radius**2, cx=b.x+b.w/2, cy=b.y+b.h/2, inR=i=>((i%G.w)+0.5-cx)**2+(((i/G.w)|0)+0.5-cy)**2<=r2; let ns=0, nst=0;
         for(const i of G.saplings.keys()) if(inR(i)) ns++; for(const i of G.stumps) if(inR(i)) nst++;
@@ -5625,19 +5798,22 @@ const UI = {
     let up='';
     const nx=nextBuildingLevel(b);
     if(nx&&b.state==='fertig'){ const m=missing(nx.cost);
-      up=`<div class="up"><div class="what">Stufe ${b.level+1}: <b>${nx.text}</b><br>Kosten: ${costText(nx.cost)}${m?`<br><span style="color:var(--danger)">${m}</span>`:''}</div>
+      const pn=pe&&pe.lv[b.level], pc=pe&&pe.lv[b.level-1];
+      up=`<div class="up"><div class="what">Stufe ${b.level+1}: <b>${nx.text}</b>${pn?`<br>Danach <b>${prodText(pn.out,true)}</b> am Tag statt ${prodText(pc.out,true)}`:''}<br>Kosten: ${costText(nx.cost)}${m?`<br><span style="color:var(--danger)">${m}</span>`:''}</div>
         <div class="row"><button class="btn go" data-act="upB" ${m?'disabled':''}>Auf Stufe ${b.level+1} aufwerten</button>${demo}</div></div>`; }
     else if(d.levels&&b.state==='fertig') up=`<div class="up"><div class="row"><span class="what"><b>Höchste Stufe erreicht.</b></span>${demo}</div></div>`;
     else if(d.placeable!==false) up=`<div class="up"><div class="row"><span class="what">${b.state==='bau'?'Wird gebaut.':'Keine Aufwertung für dieses Gebäude.'}</span>${demo}</div></div>`;
     return `<button class="x" data-act="close" aria-label="Schließen">×</button><h3>${bName(b)}</h3><div class="sub">${lv}${pill}</div><div>${d.desc}</div>
-      <dl>${b.letter?`<dt>Form</dt><dd>${b.letter}-Teil</dd>`:''}${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${inv}${up}`;
+      <dl>${b.letter?`<dt>Form</dt><dd>${b.letter}-Teil</dd>`:''}${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${prod}${inv}${up}`;
   },
   roadHtml(i){ const lv=G.road[i], L=CONFIG.roadLevels, seg=roadSegment(i), nx=L[lv];
     const rows=[['Abschnitt',seg.length+' verbundene Felder'],['Tempo','Laufkosten '+L[lv-1].cost+' (Wiese 1)']];
     let up; if(nx){ const cost=Object.fromEntries(Object.entries(nx.up).map(([k,n])=>[k,n*seg.length])), m=missing(cost);
       up=`<div class="up"><div class="what">Ausbau zur <b>${nx.name}</b>: Leute laufen hier ${Math.round((L[lv-1].cost/nx.cost-1)*100)} % schneller.<br>Kosten: ${costText(cost)}${m?`<br><span style="color:var(--danger)">${m}</span>`:''}</div>
-        <div class="row"><button class="btn go" data-act="upR" ${m?'disabled':''}>Abschnitt ausbauen</button><button class="btn danger" data-act="demoR">Abreißen</button></div></div>`; }
-    else up=`<div class="up"><div class="row"><span class="what"><b>Beste Straße.</b></span><button class="btn danger" data-act="demoR">Abreißen</button></div></div>`;
+        <div class="row"><button class="btn go" data-act="upR" ${m?'disabled':''}>Abschnitt ausbauen</button></div></div>`; }
+    else up=`<div class="up"><div class="row"><span class="what"><b>Beste Straße.</b></span></div></div>`;
+    up+=`<div class="up"><div class="row"><button class="btn danger" data-act="demoR1">Nur dieses Feld abreißen</button><button class="btn danger" data-act="demoR">Abschnitt abreißen</button></div>`
+      +`<div class="what" style="margin-top:6px">Tipp: Mit dem Abreißen-Werkzeug (X) über Wege ziehen markiert genau die Felder, die weg sollen.</div></div>`;
     return `<button class="x" data-act="close" aria-label="Schließen">×</button><h3>${L[lv-1].name}</h3><div class="sub"><span class="pips">${'★'.repeat(lv)}${'☆'.repeat(L.length-lv)}</span></div>
       <dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${up}`; },
   workerHtml(w,b){
@@ -5711,7 +5887,8 @@ const UI = {
 // Lebenspunkte als Text: grün, gelb oder rot
 function hpText(v,m){ const f=v/m; return `<span style="color:${f>0.6?'var(--ok)':f>0.3?'var(--accent)':'var(--danger)'}">${Math.max(0,Math.ceil(v))} von ${m}</span>`+(f<0.999?' · wird tagsüber ausgebessert':''); }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-const SEED_WORDS=['Mooswald','Erlengrund','Kiesbach','Lindenhang','Farnheide','Birkenau','Weidental','Eichenried'];
+const SEED_WORDS=['Mooswald','Erlengrund','Kiesbach','Lindenhang','Farnheide','Birkenau','Weidental','Eichenried',
+  'Tannenhain','Hasenwinkel','Rabenstein','Mühlbach','Fuchsau','Erlenbruch','Wolfsgrund','Hollerbusch','Grünfelde','Buchenhöh','Ahornbach','Schilfsee','Brunnwiese','Heidekamp','Lerchenfeld','Sonnenhang'];
 function randomSeed(){ return SEED_WORDS[Math.random()*SEED_WORDS.length|0]+'-'+(100+Math.random()*900|0); }
 
 /* =====================================================================
@@ -5737,6 +5914,8 @@ const Input = {
     Render.cv.setPointerCapture(e.pointerId); const p=this.pos(e); this.pts.set(e.pointerId,p);
     if(this.pts.size===2){ const [a,b]=[...this.pts.values()]; this.pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}; this.drag=null; return; }
     const pan=e.button===1||e.button===2||this.keys.has(' ');
+    if(!pan&&e.button===0&&UI.tool==='abriss'){ const t=Render.toTile(p.x,p.y), i=inB(t.x,t.y)?t.y*G.w+t.x:-1;   // auf Weg, Brücke oder Mauer gedrückt: Ziehen markiert, beim Loslassen wird abgerissen
+      if(i>=0&&this.rippable(i)){ this.drag={x:p.x,y:p.y,cx:Render.cam.x,cy:Render.cam.y,moved:false,pan:false,paint:false,button:0,rip:{set:new Set([i]),last:i}}; return; } }
     let paint=!pan&&e.button===0&&(UI.tool==='weg'||UI.tool==='bruecke'||UI.tool==='mauer')&&e.pointerType==='mouse';
     if(paint){ const t=Render.toTile(p.x,p.y), i=inB(t.x,t.y)?t.y*G.w+t.x:-1;   // Ziehen im Leeren schiebt die Karte, nur auf baubarem Boden wird gemalt
       if(i<0||!(canPlace(UI.tool,t.x,t.y)===null||(UI.tool==='weg'&&G.road[i])||(UI.tool==='mauer'&&G.wall[i]))) paint=false; }
@@ -5750,6 +5929,7 @@ const Input = {
     if(!this.pts.has(e.pointerId)) return; this.pts.set(e.pointerId,p);
     if(this.pinch&&this.pts.size===2){ const [a,b]=[...this.pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y); this.zoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/this.pinch.d); this.pinch.d=d; return; }
     const dr=this.drag; if(!dr) return;
+    if(dr.rip){ this.ripTo(t); return; }
     if(dr.road){ this.planRoad(t); return; }
     if(dr.paint){ this.paintRoad(p); return; }
     if(Math.hypot(p.x-dr.x,p.y-dr.y)>6) dr.moved=true;
@@ -5758,6 +5938,7 @@ const Input = {
   up(e){
     const dr=this.drag; this.pts.delete(e.pointerId); if(this.pts.size<2) this.pinch=null;
     if(!dr) return; this.drag=null;
+    if(dr.rip){ if(dr.rip.set.size<2){ this.click(this.pos(e)); return; } demolishTiles([...dr.rip.set]); return; }
     if(dr.road){ const pl=dr.road.plan; if(UI.tool!==(dr.road.wall?'mauer':'weg')) return;
       if(!pl||pl.path.length<2){ this.click(this.pos(e)); return; }   // nur geklickt: Wegstück wie gewählt (1 bis 4 Felder)
       if(dr.road.wall){ War.buildWalls(pl.path); return; }
@@ -5774,6 +5955,11 @@ const Input = {
     if(i===R.s){ R.pref=null; R.plan={ path:[i], turns:0 }; return; }
     if(R.pref==null){ const dx=t.x-R.s%G.w, dy=t.y-(R.s/G.w|0); R.pref=Math.abs(dx)>=Math.abs(dy)?(dx>0?0:2):(dy>0?1:3); }
     const r=roadRoute(R.s,i,R.pref,R.wall?'wall':null); if(r) R.plan=r; },
+  rippable(i){ return !G.occ[i]&&(G.road[i]>0||G.bridge[i]>0)||G.occ[i]<0&&G.wall[i]>0; },
+  ripTo(t){ const R=this.drag.rip; if(!inB(t.x,t.y)) return; const i=t.y*G.w+t.x; if(i===R.last) return;   // auch bei schnellem Ziehen keine Lücken: alle Felder auf der Linie
+    let x0=R.last%G.w, y0=(R.last/G.w)|0; const x1=t.x, y1=t.y, n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));
+    for(let k=1;k<=n;k++){ const x=Math.round(x0+(x1-x0)*k/n), y=Math.round(y0+(y1-y0)*k/n), j=y*G.w+x; if(this.rippable(j)) R.set.add(j); }
+    R.last=i; },
   paintRoad(p){ const t=Render.toTile(p.x,p.y); if(!inB(t.x,t.y)) return; const i=t.y*G.w+t.x; if(i===this.lastRoad) return; this.lastRoad=i;
     if(UI.tool==='bruecke'){ if(!G.bridge[i]) place('bruecke',t.x,t.y); return; }
     if(!G.road[i]&&!G.occ[i]&&G.terrain[i]===T_GRAS) place('weg',t.x,t.y); else if(!G.road[i]) UI.toast(canPlace('weg',t.x,t.y)); },
@@ -5794,7 +5980,7 @@ const Input = {
       const w=this.pickWorker(p); if(w){ const sq=w.archer&&w.duty==='squad'&&War.squadOf(w);   // Schütze im Trupp: erst der Trupp, beim zweiten Klick der Schütze
         if(sq&&!(UI.sel&&UI.sel.type==='s'&&UI.sel.id===sq.id)){ UI.select({type:'s',id:sq.id}); return; } UI.select({type:'w',id:w.b,n:w.slot}); return; }
       if(i0<0){ UI.select(null); return; }
-      const id=G.occ[i0]; UI.select(id>0?{type:'b',id}:null); return; }
+      const id=G.occ[i0]||yardOf(t.x,t.y); UI.select(id>0?{type:'b',id}:null); return; }   // v3.5.0: auch der offene Hof eines U- oder L-Gebäudes wählt das Gebäude
     // Klick ins Leere oder auf etwas, wo nicht gebaut werden kann: Bauen beenden und auswählen, was dort ist
     const cancel=()=>{ UI.setTool('auswahl'); this.click(p); };
     if(!inB(t.x,t.y)){ UI.setTool('auswahl'); UI.select(null); return; }
@@ -5879,6 +6065,7 @@ const Konto = {
   connect(n){ if(SPEICHER==='browser'){ this.ready('local',''); return; }
     let C=null; try{ C=window.claude; }catch(e){}   // die Claude-Anbindung kann einen Augenblick nach dem Skript da sein
     if(!C||typeof C.use!=='function'){ if(n<15){ setTimeout(()=>this.connect(n+1),100); return; } this.ready('local',''); return; }
+    try{ C.use('downloads').then(d=>{ Slots.dl=d||null; },()=>{}); }catch(e){}
     const late=new Promise(r=>setTimeout(()=>r(null),11000));
     let both; try{ both=Promise.all([C.use('db'),C.use('user')]); }catch(e){ both=Promise.resolve(null); }
     Promise.race([both,late]).then(async r=>{ const db=r&&r[0], user=r&&r[1]; let uid=null, can=null;
@@ -5896,7 +6083,7 @@ const Konto = {
     if(this.open) this.render(); },
   show(){ if(this.open) return; this.open=true; this.el.hidden=false; document.getElementById('dlg').hidden=true; document.getElementById('toast').style.opacity=0;
     if(G){ this.wasPaused=!!G.paused; G.paused=true; UI.syncSpeed(); } try{ UI.select(null); }catch(e){} },
-  hide(){ if(!this.open) return; this.open=false; this.el.hidden=true; if(G){ G.paused=this.wasPaused; UI.syncSpeed(); } },
+  hide(){ if(!this.open) return; this.open=false; this.el.hidden=true; if(G){ G.paused=this.wasPaused; UI.syncSpeed(); } setTimeout(()=>{ if(!this.open){ Tut.maybe(); Tut.render(); } },500); },
 
   // ---------- Zeichnen ----------
   crest(c,s){ c=c||{}; const col=CREST_COLS[Math.abs(c.col|0)%CREST_COLS.length], k=CREST_SYMS.some(x=>x[0]===c.sym)?c.sym:'tanne', L='#f3ead6';
@@ -6041,6 +6228,7 @@ const Konto = {
 // Verweise auf CONFIG (b.def) bleiben Verweise, die großen Zahlenfelder (Gelände, Wege, Mauern) kommen als Binärteil dazu.
 // Alles mit _ vorne ist Zwischenspeicher fürs Zeichnen und wird neu gebaut; Wegsuche-Puffer und die Schattierung entstehen
 // beim Laden frisch aus dem Startwert. Das Paket wird mit gzip gepackt und in Stücken unter 256 KiB abgelegt.
+const SAVE_BAD=new Set(['__proto__','constructor','prototype']);
 const SAVE_TYPES={ Uint8Array, Int8Array, Uint8ClampedArray, Uint16Array, Int16Array, Uint32Array, Int32Array, Float32Array, Float64Array };
 const Save = {
   FMT:1, CH:200000, EVERY:120000, owner:null, gen:0, man:null, at:0, sig:'', busy:null, again:false, fails:0, nextTry:0, err:'', clash:null, cmap:null,
@@ -6082,7 +6270,7 @@ const Save = {
     shell(root);   // erst alle geteilten Gegenstände anlegen, dann füllen: so passen auch Kreise (Herde <-> Tier)
     const dec=v=>{ if(!v||typeof v!=='object') return v; if(Array.isArray(v)) return v.map(dec);
       if(v.$r) return ids.get(v.$r);
-      if(v.$c) return v.$c.reduce((o,k)=>o==null?o:o[k],CONFIG);
+      if(v.$c){ if(!Array.isArray(v.$c)) throw 'Der Spielstand ist beschädigt.'; return v.$c.reduce((o,k)=>o==null||typeof o!=='object'||SAVE_BAD.has(String(k))||!Object.prototype.hasOwnProperty.call(o,k)?undefined:o[k],CONFIG); }
       if(v.$n) return Number(v.$n);
       if(v.$u) return undefined;
       const s=v.$i?ids.get(v.$i):null;
@@ -6090,13 +6278,13 @@ const Save = {
       if(v.$a){ const a=s||[]; for(const x of v.$a) a.push(dec(x)); return a; }
       if(v.$m){ const m=s||new Map(); for(const [a,b] of v.$m) m.set(dec(a),dec(b)); return m; }
       if(v.$s){ const t=s||new Set(); for(const x of v.$s) t.add(dec(x)); return t; }
-      const o=s||{}; for(const k of Object.keys(v)) if(k!=='$i') o[k[0]==='$'?k.slice(1):k]=dec(v[k]); return o; };
+      const o=s||{}; for(const k of Object.keys(v)){ if(k==='$i') continue; const kk=k[0]==='$'?k.slice(1):k; if(SAVE_BAD.has(kk)) continue; o[kk]=dec(v[k]); } return o; };
     return dec(root); },
   b64(u8){ let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s); },
   unb64(s){ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; },
   async flate(u8,pack){ const s=new Blob([u8]).stream().pipeThrough(pack?new CompressionStream('gzip'):new DecompressionStream('gzip')); return new Uint8Array(await new Response(s).arrayBuffer()); },
   meta(){ const T=CONFIG.map.tile, R=Render, z=R.cam.z;
-    return { fmt:this.FMT, ver:VERSION, seed:G.seed, w:G.w, h:G.h, at:Date.now(), day:Math.floor(G.time/CONFIG.dayLength)+1, pop:population(),
+    return { fmt:this.FMT, ver:VERSION, seed:G.seed, type:G.mapType||'gemischt', w:G.w, h:G.h, at:Date.now(), day:Math.floor(G.time/CONFIG.dayLength)+1, pop:population(),
       cam:{ x:+((R.cam.x+R.vw/2/z)/T).toFixed(2), y:+((R.cam.y+R.vh/2/z)/T).toFixed(2), z } }; },
   async build(){ const meta=this.meta(), {json,bin}=this.pack({meta,g:G}), jb=new TextEncoder().encode(json);   // packen geht in einem Zug, das Spiel läuft dabei nicht weiter
     const raw=new Uint8Array(8+jb.length+bin.length); raw.set([76,67,72,49]); new DataView(raw.buffer).setUint32(4,jb.length,true); raw.set(jb,8); raw.set(bin,8+jb.length);
@@ -6108,11 +6296,19 @@ const Save = {
       const n=new DataView(u.buffer,u.byteOffset,u.byteLength).getUint32(4,true);
       return this.unpack(new TextDecoder().decode(u.subarray(8,8+n)),u.subarray(8+n)); }
     catch(e){ throw typeof e==='string'?e:'Der Spielstand ist beschädigt und lässt sich nicht öffnen.'; } },
+  clean(env){ const C=this.consts(), seen=new Set(), has=/[<>"'`&]/, all=/[<>"'`&]/g;
+    const walk=v=>{ if(!v||typeof v!=='object'||seen.has(v)||C.has(v)||ArrayBuffer.isView(v)) return; seen.add(v);
+      if(v instanceof Map){ for(const [k,x] of [...v]){ if(typeof x==='string'){ if(has.test(x)) v.set(k,x.replace(all,'')); } else walk(x); if(k&&typeof k==='object') walk(k); } return; }
+      if(v instanceof Set){ for(const x of [...v]){ if(typeof x==='string'){ if(has.test(x)){ v.delete(x); v.add(x.replace(all,'')); } } else walk(x); } return; }
+      for(const k of Object.keys(v)){ const x=v[k]; if(typeof x==='string'){ if(has.test(x)) v[k]=x.replace(all,''); } else walk(x); } };
+    walk(env); return env; },
   restore(env){ const m=env&&env.meta, g=env&&env.g;
     if(!m||!g||!g.terrain||!g.buildings) throw 'Der Spielstand ist beschädigt.';
     if(m.fmt>this.FMT) throw 'Dieser Spielstand stammt aus einer neueren Version von Lichtung. Lade die Seite neu.';
     if(m.w!==CONFIG.map.w||m.h!==CONFIG.map.h||g.terrain.length!==m.w*m.h) throw 'Dieser Spielstand passt nicht zur Kartengröße dieser Version.';
-    newGame(m.seed); const fresh=G;   // dieselbe Welt frisch erzeugen: liefert Schattierung, Wegsuche-Puffer und Felder, die spätere Versionen neu mitbringen
+    if(!(g.buildings instanceof Map)) throw 'Der Spielstand ist beschädigt.';
+    for(const b of g.buildings.values()){ if(!b||!Object.prototype.hasOwnProperty.call(DEF,b.key)) throw 'Der Spielstand ist beschädigt.'; b.def=DEF[b.key]; }
+    newGame(m.seed, g.mapType||m.type); const fresh=G;   // dieselbe Welt frisch erzeugen: liefert Schattierung, Wegsuche-Puffer und Felder, die spätere Versionen neu mitbringen
     if(!g.war) g.war=fresh.war;
     for(const k of Object.keys(fresh)) if(k[0]!=='_'&&!(k in g)) g[k]=fresh[k];
     for(const k of Object.keys(fresh.war)) if(k[0]!=='_'&&!(k in g.war)) g.war[k]=fresh.war[k];
@@ -6188,10 +6384,233 @@ const Save = {
 };
 
 /* =====================================================================
+   SPIELSTÄNDE (v3.5.0): Speicherplätze je Spieler, Datei herunterladen und öffnen
+   ===================================================================== */
+// Kleine Landkarte für Speicherplätze und die Vorschau neuer Welten: Gelände gemischt nach Anteilen, darüber Wege und Gebäude
+const MINI_COL=[[118,158,82],[50,92,48],[150,152,148],[70,120,160]], MINI_ROAD=[214,190,140], MINI_HOUSE=[196,96,64];
+function miniMap(src,W,H,mark){ const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), im=x.createImageData(W,H), d=im.data, sx=src.w/W, sy=src.h/H;
+  for(let py=0;py<H;py++){ const y0=Math.floor(py*sy), y1=Math.max(y0+1,Math.floor((py+1)*sy));
+    for(let px=0;px<W;px++){ const x0=Math.floor(px*sx), x1=Math.max(x0+1,Math.floor((px+1)*sx)); let r=0,g=0,b=0,n=0,rd=0,oc=0;
+      for(let y=y0;y<y1;y++) for(let xx=x0;xx<x1;xx++){ const i=y*src.w+xx, t=MINI_COL[src.terrain[i]]||MINI_COL[0]; r+=t[0]; g+=t[1]; b+=t[2]; n++;
+        if(src.road&&(src.road[i]||src.bridge&&src.bridge[i]>0)) rd++; if(src.occ&&src.occ[i]>0) oc++; }
+      let col=[r/n,g/n,b/n]; if(oc*3>=n) col=MINI_HOUSE; else if(rd*3>=n) col=MINI_ROAD;
+      const o=(py*W+px)*4; d[o]=col[0]; d[o+1]=col[1]; d[o+2]=col[2]; d[o+3]=255; } }
+  x.putImageData(im,0,0);
+  if(mark){ const mx=mark.x/sx, my=mark.y/sy, R=Math.max(3,W/40); x.strokeStyle='#fff6d8'; x.lineWidth=Math.max(1.5,W/110); x.beginPath(); x.arc(mx,my,R,0,Math.PI*2); x.stroke(); x.fillStyle='#e3b04b'; x.beginPath(); x.arc(mx,my,R*0.45,0,Math.PI*2); x.fill(); }
+  return c; }
+
+const Slots = {
+  N:5, dl:null, sl:{}, conf:null, pend:null, busy:'', note:'', bad:false, loaded:false,
+  key(){ const c=Konto.cur; return c&&!c.guest&&Save.owner===c.key?c.key:null; },
+  dir(key){ return Konto.base()+'/'+key+'/sl'; },
+  lsk(key,n){ return 'lichtung-platz-'+key+'-'+n; },
+  thumb(){ try{ return miniMap(G,128,96).toDataURL('image/jpeg',0.82); }catch(e){ return ''; } },
+  img(s){ return typeof s==='string'&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(s)?s:''; },
+  typeName(t){ const T=CONFIG.gen.types||{}; return T[t]?T[t].name:''; },
+  async fetch(){ const key=this.key(); if(!key){ this.sl={}; return; } const p=await Konto.getP(key); this.sl=(p&&p.slots)||{}; },
+  async put(n){ const key=this.key(); if(!key) throw 'Melde dich an, um Speicherplätze zu nutzen.';
+    const pk=await Save.build(), p=await Konto.getP(key); if(!p) throw {code:'unknown'};
+    const sl={...(p.slots||{})}, old=sl[n]||null, gen=(old&&old.gen||0)+1, parts=[];
+    for(let i=0;i<pk.d.length;i+=Save.CH) parts.push(pk.d.slice(i,i+Save.CH));
+    if(Konto.mode==='db'){ for(let i=0;i<parts.length;i++) await Konto.db.doc(this.dir(key)+'/'+n+'-'+gen+'-'+i).set({n,gen,i,c:parts.length,d:parts[i]}); }
+    else { try{ localStorage.setItem(this.lsk(key,n),JSON.stringify({gen,d:pk.d})); }catch(e){ throw 'Der Speicher dieses Browsers ist voll. Lösche einen anderen Platz oder lade das Dorf als Datei herunter.'; } }
+    sl[n]={ gen, c:parts.length, z:pk.z, bytes:pk.d.length, at:pk.meta.at, day:pk.meta.day, pop:pk.meta.pop, seed:pk.meta.seed, type:G.mapType||'gemischt', ver:VERSION, img:this.thumb() };
+    await Konto.touchP(key,{slots:sl}); this.sl=sl;
+    if(old&&Konto.mode==='db') for(let i=0;i<(old.c||0);i++){ try{ await Konto.db.doc(this.dir(key)+'/'+n+'-'+old.gen+'-'+i).delete(); }catch(e){} }
+    return sl[n]; },
+  async read(key,n,man){
+    if(Konto.mode==='db'){ const s=await Promise.all(Array.from({length:man.c||0},(_,i)=>Konto.db.doc(this.dir(key)+'/'+n+'-'+man.gen+'-'+i).get()));
+      if(!s.length||s.some(x=>!x.exists)) throw 'Ein Teil dieses Spielstands fehlt.'; return s.map(x=>x.data().d).join(''); }
+    const t=Konto.ls(this.lsk(key,n)); if(!t||!t.d||t.gen!==man.gen) throw 'Dieser Spielstand ist in diesem Browser nicht mehr da.'; return t.d; },
+  async drop(n){ const key=this.key(); if(!key) return; const p=await Konto.getP(key); const sl={...((p&&p.slots)||{})}, old=sl[n];
+    sl[n]=null; await Konto.touchP(key,{slots:sl}); this.sl=sl;
+    if(Konto.mode==='db'&&old) for(let i=0;i<(old.c||0);i++){ try{ await Konto.db.doc(this.dir(key)+'/'+n+'-'+old.gen+'-'+i).delete(); }catch(e){} }
+    if(Konto.mode!=='db') Konto.ls(this.lsk(key,n),null); },
+  // Laden mit Netz: läuft das geladene Dorf nicht an, bleibt das alte
+  adopt(env,why){ const old=G, cam={x:Render.cam.x,y:Render.cam.y,z:Render.cam.z};
+    try{ Save.restore(env); const p=G.paused; G.paused=false; for(let k=0;k<4;k++) step(0.05); G.paused=p; Render.draw(); UI.updateTop(); }
+    catch(e){ console.warn('Lichtung: Spielstand läuft nicht an', e); G=old; War.changed(); Render.bakeAll(); Object.assign(Render.cam,cam); UI.select(null); UI.syncSpeed(); UI.updateTop(); document.getElementById('seed').value=G.seed;
+      throw why==='file'?'Diese Datei lässt sich nicht spielen. Dein Dorf bleibt, wie es ist.':'Dieser Spielstand lässt sich nicht spielen. Dein Dorf bleibt, wie es ist.'; }
+    if(Save.mine()){ Save.sig=''; Save.save('hand').catch(()=>{}); } },
+  async load(n){ const key=this.key(), man=this.sl[n]; if(!key||!man) throw 'Dieser Platz ist leer.';
+    const env=await Save.open(await this.read(key,n,man),man.z); this.adopt(env,'slot'); return man; },
+  async exportFile(){ const pk=await Save.build(), txt=JSON.stringify({ lichtung:'spielstand', fmt:Save.FMT, ver:VERSION, meta:pk.meta, z:pk.z, d:pk.d });
+    const name=('Lichtung '+G.seed+' Tag '+pk.meta.day).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.json';
+    let inClaude=false; try{ inClaude=SPEICHER!=='browser'&&!!(window.claude&&typeof window.claude.use==='function'); }catch(e){}
+    if(this.dl){ try{ await this.dl.save({ filename:name, data:txt }); return 'saved'; }
+      catch(e){ const c=e&&e.code; if(c==='declined') return 'declined'; if(c==='rate_limited') throw 'Gerade ist schon ein Download offen. Versuch es gleich noch einmal.';
+        if(c==='host_unavailable') throw 'Diese App kann keine Dateien speichern. Öffne Lichtung im Browser oder am Computer.'; throw 'Herunterladen klappt in dieser Ansicht nicht.'; } }
+    if(inClaude) throw 'Herunterladen klappt in dieser Ansicht nicht.';
+    const a=document.createElement('a'), u=URL.createObjectURL(new Blob([txt],{type:'application/json'})); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000);
+    return 'saved'; },
+  async readFile(file){ if(!file) return null; if(file.size>60e6) throw 'Diese Datei ist zu groß für einen Spielstand.';
+    let o=null; try{ o=JSON.parse(await file.text()); }catch(e){}
+    if(!o||o.lichtung!=='spielstand'||typeof o.d!=='string') throw 'Das ist keine Spielstand-Datei von Lichtung.';
+    const env=await Save.open(o.d,o.z); Save.clean(env); const m=env.meta||{};
+    return { env, name:file.name, seed:String(m.seed||''), day:m.day|0, pop:m.pop|0, at:+m.at||0, ver:String(o.ver||m.ver||'') }; },
+
+  // ---------- Fenster ----------
+  async show(){ if(Konto.open) return; this.conf=null; this.pend=null; this.note=''; this.bad=false; this.busy=''; this.loaded=false; this.render(); UI.openDlg();
+    try{ await this.fetch(); }catch(e){ this.note='Die Speicherplätze lassen sich gerade nicht abrufen: '+Konto.errText(e); this.bad=true; }
+    this.loaded=true; if(!document.getElementById('dlg').hidden&&document.getElementById('slotsDlg')) this.render(); },
+  say(t,bad){ this.note=t||''; this.bad=!!bad; const m=document.getElementById('slMsg'); if(m){ m.textContent=this.note; m.className='me-p'+(bad?' bad':' ok'); } },
+  render(){ const d=document.getElementById('dlgCard'), c=Konto.cur, key=this.key(), S=Save, day=Math.floor(G.time/CONFIG.dayLength)+1, ty=this.typeName(G.mapType||'gemischt'), cf=this.conf, B=this.busy;
+    let h=`<div id="slotsDlg"><button class="btn" style="float:right" data-close>Schließen</button><h3>Spielstände</h3>`;
+    h+=`<div class="sl run"><img alt="" src="${this.thumb()}"><div class="sl-t"><b>Laufendes Dorf</b><span>„${esc(G.seed)}“${ty?' · '+esc(ty):''}</span><span>Tag ${day} · ${population()} Einwohner</span>`
+      +`<small>${!c||c.guest?'Als Gast wird es nicht gespeichert.':key?esc(S.status()):'Nicht in deinem Konto.'}</small></div>`
+      +`<div class="sl-b">${key&&!S.clash?`<button class="btn go" data-sl="now"${B?' disabled':''}>${B==='now'?'Speichert …':'Jetzt speichern'}</button>`:''}</div></div>`;
+    if(this.pend){ const p=this.pend;
+      h+=`<div class="sl-ask"><b>Dorf aus der Datei laden?</b> „${esc(p.seed)}“, Tag ${p.day}, ${p.pop} Einwohner${p.at?', gespeichert am '+esc(new Date(p.at).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})):''}. Es ersetzt das laufende Dorf${key?' und wird ab dann in deinem Konto weitergespeichert':''}.`
+        +`<div class="me-act"><button class="btn go" data-sl="fileYes"${B?' disabled':''}>${B==='file'?'Lädt …':'Laden'}</button><button class="btn" data-sl="no">Abbrechen</button></div></div>`; }
+    h+=`<h4>Speicherplätze</h4>`;
+    if(!c||c.guest) h+=`<p class="me-p">Als Gast gibt es keine Speicherplätze. Mit einem Konto hast du ${this.N} Plätze zusätzlich zum Dorf, das sich von selbst speichert.</p><div class="me-act"><button class="btn go" data-sl="login">Anmelden oder registrieren</button></div>`;
+    else if(!key) h+=`<p class="me-p">Dein Dorf ist gerade nicht geladen. Melde dich ab und wieder an.</p>`;
+    else if(!this.loaded) h+=`<p class="me-p">Plätze werden abgerufen …</p>`;
+    else { h+='<div class="sl-list">';
+      for(let n=1;n<=this.N;n++){ const s=this.sl[n], ask=cf&&cf.n===n;
+        if(!s) h+=`<div class="sl empty"><div class="sl-img" aria-hidden="true"></div><div class="sl-t"><b>Platz ${n}</b><span>frei</span></div><div class="sl-b"><button class="btn" data-sl="put" data-n="${n}"${B?' disabled':''}>${B==='put'+n?'Speichert …':'Hier speichern'}</button></div></div>`;
+        else { const im=this.img(s.img), tn=this.typeName(s.type);
+          h+=`<div class="sl${ask?' asking':''}">${im?`<img alt="" src="${im}">`:'<div class="sl-img" aria-hidden="true"></div>'}<div class="sl-t"><b>Platz ${n}</b><span>„${esc(String(s.seed||''))}“${tn?' · '+esc(tn):''}</span><span>Tag ${s.day|0} · ${s.pop|0} Einwohner</span><small>${esc(S.when(+s.at||0))}</small></div>`;
+          if(ask){ const q=cf.act==='load'?'Laufendes Dorf durch diesen Stand ersetzen? Was seit dem letzten Speichern auf einem Platz passiert ist, geht dabei verloren.':cf.act==='put'?'Diesen Platz mit dem laufenden Dorf überschreiben?':'Diesen Spielstand löschen?';
+            h+=`<div class="sl-q">${q}<div class="me-act"><button class="btn ${cf.act==='del'?'danger-f':'go'}" data-sl="yes" data-n="${n}"${B?' disabled':''}>${B?'Einen Moment …':cf.act==='load'?'Ja, laden':cf.act==='put'?'Ja, überschreiben':'Ja, löschen'}</button><button class="btn" data-sl="no">Abbrechen</button></div></div>`; }
+          else h+=`<div class="sl-b"><button class="btn go" data-sl="load" data-n="${n}"${B?' disabled':''}>Laden</button><button class="btn" data-sl="put" data-n="${n}"${B?' disabled':''}>Überschreiben</button><button class="btn danger" data-sl="del" data-n="${n}"${B?' disabled':''}>Löschen</button></div>`;
+          h+='</div>'; } }
+      h+='</div>'; }
+    h+=`<h4>Als Datei</h4><p class="me-p">Lade das laufende Dorf als Datei herunter, um es aufzuheben oder auf einem anderen Gerät weiterzuspielen. „Datei öffnen“ holt es wieder herein.</p>`
+      +`<div class="me-act"><button class="btn" data-sl="exp"${B?' disabled':''}>${B==='exp'?'Wird gepackt …':'Als Datei herunterladen'}</button><label class="btn file">Datei öffnen …<input type="file" id="slFile" accept=".json,application/json"></label></div>`
+      +`<p class="me-p${this.bad?' bad':' ok'}" id="slMsg" role="status">${esc(this.note)}</p></div>`;
+    d.innerHTML=h; d.querySelector('[data-close]').onclick=()=>document.getElementById('dlg').hidden=true;
+    d.querySelectorAll('[data-sl]').forEach(x=>x.onclick=()=>this.act(x.dataset.sl,+x.dataset.n||0));
+    const f=document.getElementById('slFile'); if(f) f.onchange=()=>this.pick(f.files&&f.files[0]); },
+  async pick(file){ if(!file) return; this.say('Datei wird gelesen …');
+    try{ this.pend=await this.readFile(file); this.conf=null; this.note=''; this.render(); }
+    catch(e){ this.pend=null; this.render(); this.say(Konto.errText(e),true); } },
+  async act(a,n){ const run=async(tag,fn)=>{ this.busy=tag; this.render(); try{ await fn(); } catch(e){ this.busy=''; this.render(); this.say(Konto.errText(e),true); return; } this.busy=''; if(!document.getElementById('dlg').hidden&&document.getElementById('slotsDlg')) this.render(); };
+    if(a==='login'){ document.getElementById('dlg').hidden=true; Konto.logout(); return; }
+    if(a==='no'){ this.conf=null; this.pend=null; this.note=''; this.render(); return; }
+    if(a==='now') return run('now',async()=>{ await Save.save('hand'); this.note=Save.clash?'Dein Dorf ist woanders weitergegangen: Klick oben auf deinen Namen.':'Gespeichert.'; this.bad=!!Save.clash; });
+    if(a==='put'&&!this.sl[n]) return run('put'+n,async()=>{ await this.put(n); this.note='Auf Platz '+n+' gespeichert.'; this.bad=false; });
+    if(a==='put'||a==='load'||a==='del'){ this.conf={act:a,n}; this.pend=null; this.note=''; this.render(); return; }
+    if(a==='yes'&&this.conf){ const cf=this.conf;
+      if(cf.act==='put') return run('put'+n,async()=>{ await this.put(n); this.conf=null; this.note='Platz '+n+' überschrieben.'; this.bad=false; });
+      if(cf.act==='del') return run('del'+n,async()=>{ await this.drop(n); this.conf=null; this.note='Platz '+n+' ist wieder frei.'; this.bad=false; });
+      if(cf.act==='load') return run('load'+n,async()=>{ const m=await this.load(n); this.conf=null; document.getElementById('dlg').hidden=true; UI.toast(`Platz ${n} geladen: „${m.seed}“, Tag ${m.day}, ${m.pop} Einwohner.`,true,true); }); }
+    if(a==='fileYes'&&this.pend) return run('file',async()=>{ const p=this.pend; this.adopt(p.env,'file'); this.pend=null; document.getElementById('dlg').hidden=true; UI.toast(`Dorf aus der Datei geladen: „${p.seed}“, Tag ${p.day}, ${p.pop} Einwohner.`,true,true); });
+    if(a==='exp') return run('exp',async()=>{ const r=await this.exportFile(); this.note=r==='saved'?'Die Datei ist heruntergeladen.':'Herunterladen abgebrochen.'; this.bad=false; });
+  }
+};
+
+/* =====================================================================
+   NEUE WELT (v3.5.0): Name würfeln, Landschaft wählen, Vorschau
+   ===================================================================== */
+const World = {
+  t:0, seed:'', type:'gemischt',
+  show(seed){ if(Konto.open) return; this.seed=seed||randomSeed(); this.type=G&&CONFIG.gen.types[G.mapType]?G.mapType:'gemischt'; this.render(); UI.openDlg(); document.getElementById('dlgCard').classList.add('wide'); this.preview(true); },
+  render(){ const d=document.getElementById('dlgCard'), T=CONFIG.gen.types, mine=Save.mine(), day=Math.floor(G.time/CONFIG.dayLength)+1;
+    d.innerHTML=`<div id="worldDlg"><button class="btn" style="float:right" data-close>Abbrechen</button><h3>Neue Welt</h3>
+      <div class="nw"><div class="nw-prev"><canvas id="nwCan" width="240" height="180" role="img" aria-label="Vorschau der neuen Welt"></canvas>
+        <div class="nw-leg"><span><i class="g"></i>Wiese</span><span><i class="w"></i>Wald</span><span><i class="f"></i>Fels</span><span><i class="s"></i>Wasser</span><span><i class="m"></i>Dorfmitte</span></div><p class="nw-share" id="nwShare"></p></div>
+      <div class="nw-opts"><label class="nw-l" for="nwSeed">Name der Welt</label><div class="nw-seed"><input id="nwSeed" maxlength="40" value="${esc(this.seed)}" autocomplete="off" spellcheck="false"><button class="btn" data-nw="dice" title="Einen neuen Namen würfeln">Würfeln</button></div>
+        <p class="nw-hint">Jeder Name ergibt eine andere Welt. Gleicher Name und gleiche Landschaft ergeben immer dieselbe.</p>
+        <div class="nw-types" role="radiogroup" aria-label="Landschaft">${Object.entries(T).map(([k,t])=>`<label class="nw-t${k===this.type?' on':''}"><input type="radio" name="nwT" value="${k}"${k===this.type?' checked':''}><b>${t.name}</b><span>${t.desc}</span></label>`).join('')}</div></div></div>
+      ${mine?`<div class="me-save clash nw-warn"><b>Dein Dorf wird ersetzt.</b>„${esc(G.seed)}“ (Tag ${day}, ${population()} Einwohner) wird in deinem Konto durch die neue Welt ersetzt. Wenn du es behalten willst, sichere es vorher auf einem Speicherplatz.<div class="me-act"><button class="btn" data-nw="slots">Zu den Spielständen</button></div></div>`:''}
+      <div class="me-act"><button class="btn go" data-nw="go">Neue Welt beginnen</button></div></div>`;
+    d.querySelector('[data-close]').onclick=()=>document.getElementById('dlg').hidden=true;
+    const inp=document.getElementById('nwSeed'); inp.oninput=()=>{ this.seed=inp.value; this.preview(); }; inp.onkeydown=e=>{ if(e.key==='Enter') this.go(); };
+    d.querySelectorAll('input[name=nwT]').forEach(r=>r.onchange=()=>{ this.type=r.value; d.querySelectorAll('.nw-t').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked)); this.preview(true); });
+    d.querySelector('[data-nw=dice]').onclick=()=>{ this.seed=randomSeed(); inp.value=this.seed; this.preview(true); };
+    d.querySelector('[data-nw=go]').onclick=()=>this.go();
+    const sl=d.querySelector('[data-nw=slots]'); if(sl) sl.onclick=()=>Slots.show(); },
+  preview(now){ clearTimeout(this.t); this.t=setTimeout(()=>{ const c=document.getElementById('nwCan'); if(!c) return;
+      const s=this.seed.trim()||'Lichtung', T=genTerrain(s,this.type), src={w:CONFIG.map.w,h:CONFIG.map.h,terrain:T.terrain};
+      c.getContext('2d').drawImage(miniMap(src,c.width,c.height,{x:src.w/2,y:src.h/2}),0,0);
+      const n=[0,0,0,0]; for(let i=0;i<T.terrain.length;i++) n[T.terrain[i]]++; const N=T.terrain.length, pc=k=>Math.round(n[k]/N*100);
+      const el=document.getElementById('nwShare'); if(el) el.textContent=`${pc(1)} % Wald · ${pc(2)} % Fels · ${pc(3)} % Wasser · ${pc(0)} % Wiese`; }, now?0:160); },
+  go(){ const inp=document.getElementById('nwSeed'), s=((inp&&inp.value)||'').trim().slice(0,40)||randomSeed(), ty=this.type;
+    document.getElementById('dlg').hidden=true; document.getElementById('seed').value=s; start(s,ty);
+    if(Save.mine()) Save.save('new').catch(()=>{});
+    UI.toast(`Neue Welt „${s}“: ${CONFIG.gen.types[G.mapType].name}.`,true,true); Tut.fresh(); }
+};
+
+/* =====================================================================
+   EINFÜHRUNG (v3.5.0): Schritt für Schritt durch die ersten Minuten
+   ===================================================================== */
+// Jeder Schritt: t Überschrift, x Text, hi Element zum Hervorheben, map Gebäude auf der Karte (Ring), done Bedingung, die von selbst weiterschaltet.
+const Tut = {
+  on:false, i:0, mini:false, cam0:null, base:{}, el:null, okT:0, hiStep:-1, KEY:'lichtung-einfuehrung',
+  cnt(k){ let n=0; for(const b of G.buildings.values()) if(b.key===k&&b.state!=='ruine') n++; return n; },
+  first(k){ for(const b of G.buildings.values()) if(b.key===k&&b.state!=='ruine') return b; return null; },
+  steps:[
+    { t:'Willkommen in Lichtung', x:'Du führst ein kleines Dorf auf einer Waldlichtung. In ein paar kurzen Schritten zeige ich dir, wie es wächst. Die Einführung kannst du jederzeit schließen und unter „?“ neu starten.', next:'Los geht’s', skip:'Nein danke' },
+    { t:'Schau dich um', x:'Zieh die Karte mit gedrückter Maustaste, am Handy mit dem Finger. Mit dem Mausrad oder zwei Fingern zoomst du. In der Mitte steht dein Dorfzentrum mit dem ersten Lager.',
+      done:()=>{ const c=Render.cam, o=Tut.cam0; return !!o&&(Math.hypot(c.x-o.x,c.y-o.y)*c.z>90||Math.abs(c.z-o.z)>0.15); } },
+    { t:'Deine Vorräte', x:'Oben steht, was in den Lagern liegt: Holz, Stein, Bretter und Essen. Damit wird gebaut, und davon leben deine Leute.', hi:'#res' },
+    { t:'Der Holzfäller arbeitet schon', x:'Klick auf den Holzfäller, er ist auf der Karte gelb umrandet. Seine Karte zeigt, wer dort arbeitet, was er gerade tut und wie viel er am Tag schafft, je Ausbaustufe.',
+      map:()=>Tut.first('holzfaeller'), look:true, done:()=>{ const s=UI.sel, b=s&&s.type==='b'&&G.buildings.get(s.id); return !!b&&b.key==='holzfaeller'; } },
+    { t:'Stein brechen', x:'Wähle links im Baumenü den <b>Steinbruch</b> und setz ihn nah an graue Felsen. Grün heißt: Hier passt er hin. Der helle Pfeil zeigt sein Tor. Mit R oder dem Knopf unten drehst du ihn.',
+      hi:'.tool[data-t=steinbruch]', done:()=>Tut.cnt('steinbruch')>0 },
+    { t:'Ein Weg ans Tor', x:'Wähle <b>Weg</b> und zieh vom Tor des Steinbruchs bis zu einem Weg am Dorfzentrum. Ohne Weg kommt niemand hinein, und auf Wegen laufen die Leute gut doppelt so schnell.',
+      hi:'.tool[data-t=weg]', map:()=>Tut.first('steinbruch'), done:()=>{ const b=Tut.first('steinbruch'), g=b?gateOf(b):-1; return g>=0&&G.road[g]>0; } },
+    { t:'Mehr Leute', x:'Baue ein <b>Wohnhaus</b> und schließ es mit einem Weg an. Jedes neue Haus bringt ein Paar ins Dorf. Mit Essen, Wärme und guter Laune kommen Kinder.',
+      hi:'.tool[data-t=wohnhaus]', done:()=>Tut.cnt('wohnhaus')>(Tut.base.wohnhaus||0) },
+    { t:'Essen', x:'Ohne Essen werden die Leute hungrig und langsam. Baue eine <b>Jagdhütte</b> nah am Wald. Später kommen Fischer, Bauernhof, Mühle und Bäckerei dazu.',
+      hi:'.tool[data-t=jagdhuette]', done:()=>Tut.cnt('jagdhuette')+Tut.cnt('fischerhuette')>0 },
+    { t:'Zeit und Tempo', x:'Hier stellst du das Tempo ein, die Leertaste hält das Spiel an. Gearbeitet wird von 5 bis 22 Uhr. Jeden Morgen werden alle ein paar Jahre älter: Ab 16 arbeiten sie, mit 65 gehen sie in Rente.', hi:'#speed' },
+    { t:'Ausbauen und ausbilden', x:'Klickst du auf ein Gebäude, steht unten, was der nächste Ausbau kostet und wie viel es danach am Tag schafft. Klick auf ein Männchen, um es zum Gesellen oder Meister auszubilden.' },
+    { t:'Abreißen', x:'Mit <b>Abreißen</b> klickst du ein Gebäude oder ein Wegfeld weg. Halt die Maustaste gedrückt und zieh über Wege, um viele Felder auf einmal zu markieren.', hi:'.tool[data-t=abriss]' },
+    { t:'Spielstände', x:'Angemeldet speichert sich dein Dorf von selbst. Unter <b>Spielstände</b> sicherst du zusätzlich bis zu fünf Stände, lädst sie wieder oder nimmst dein Dorf als Datei mit.', hi:'#slotBtn' },
+    { t:'Viel Spaß!', x:'Mit mehr Einwohnern wächst dein Ort zum Weiler. Dann kommen nachts Zombies, gegen die Eisenmine, Kaserne und Wachtürme helfen. Alles Weitere steht unter „?“.', hi:'#helpBtn', next:'Fertig' }
+  ],
+  state(){ try{ return localStorage.getItem(this.KEY)||''; }catch(e){ return ''; } },
+  keep(v){ try{ localStorage.setItem(this.KEY,v); }catch(e){} },
+  init(){ const el=document.createElement('div'); el.className='tut'; el.id='tut'; el.hidden=true; el.setAttribute('role','region'); el.setAttribute('aria-label','Einführung'); el.setAttribute('aria-live','polite');
+    document.getElementById('stage').appendChild(el); this.el=el;
+    el.addEventListener('click',e=>{ const b=e.target.closest('[data-tu]'); if(b) this.act(b.dataset.tu); });
+    setInterval(()=>this.tick(),400); },
+  // nach der Anmeldung: ein frisches Dorf und die Einführung noch nie gesehen, oder mittendrin unterbrochen
+  maybe(){ if(this.on||!G) return; const s=this.state(), m=/^schritt:(\d+)$/.exec(s);
+    if(m){ this.start(Math.min(+m[1],this.steps.length-1)); return; }
+    if(s) return; if(G.time<CONFIG.dayLength&&G.buildings.size<=4) this.start(0); },
+  fresh(){ if(!this.on&&!this.state()) this.start(0); },
+  start(i){ this.on=true; this.i=i||0; this.mini=false; this.enter(); this.render(); },
+  stop(done){ this.on=false; clearTimeout(this.okT); this.okT=0; this.el.hidden=true; this.el.innerHTML=''; this.clearHi(); this.keep(done?'fertig':'aus'); },
+  enter(){ const s=this.steps[this.i]; clearTimeout(this.okT); this.okT=0; this.hiStep=-1;
+    this.cam0={ x:Render.cam.x, y:Render.cam.y, z:Render.cam.z }; this.base={ wohnhaus:this.cnt('wohnhaus') };
+    this.look=!!(s.look&&s.map);
+    if(this.i>0) this.keep('schritt:'+this.i); },
+  // Gebäude so in die Mitte holen, dass das Fenster der Einführung es nicht verdeckt (am Handy liegt es unten, sonst oben rechts)
+  lookAt(){ const s=this.steps[this.i], b=s.map&&s.map(); this.look=false; if(!b) return; const T=CONFIG.map.tile, z=Render.cam.z, h=this.el.offsetHeight||0, low=Render.vw<=600;
+    Render.centerOn(b.x+b.w/2+(low?0:Math.min(8,(this.el.offsetWidth||0)/3/T/z)), b.y+b.h/2+(low?(h/2+8)/T/z:-Math.min(6,h/4/T/z))); },
+  go(d){ const n=this.i+d; if(n>=this.steps.length){ this.stop(true); UI.toast('Einführung beendet. Unter „?“ kannst du sie jederzeit noch einmal starten.',true,true); return; }
+    this.i=Math.max(0,n); this.enter(); this.render(); },
+  act(a){ if(a==='next') this.go(1); else if(a==='back') this.go(-1); else if(a==='min'){ this.mini=true; this.render(); } else if(a==='max'){ this.mini=false; this.render(); }
+    else if(a==='end'){ this.stop(false); UI.toast('Einführung geschlossen. Unter „?“ kannst du sie jederzeit neu starten.',true,true); } },
+  tick(){ if(!this.on) return; this.el.hidden=!!Konto.open; if(Konto.open) return;
+    const s=this.steps[this.i]; if(s.done&&!this.okT){ let ok=false; try{ ok=s.done(); }catch(e){} if(ok){ this.okT=setTimeout(()=>{ this.okT=0; this.go(1); },1100); this.render(true); } } },
+  clearHi(){ document.querySelectorAll('.tut-hi').forEach(x=>x.classList.remove('tut-hi')); },
+  hi(){ this.clearHi(); const s=this.steps[this.i]; if(!s.hi||this.mini) return; const el=document.querySelector(s.hi); if(!el) return; el.classList.add('tut-hi');
+    if(this.hiStep!==this.i){ this.hiStep=this.i; const g=el.closest('.grp'); if(g&&g.classList.contains('closed')){ g.classList.remove('closed'); const gh=g.querySelector('.gh'); if(gh) gh.setAttribute('aria-expanded','true'); }
+      try{ el.scrollIntoView({block:'nearest',inline:'nearest'}); }catch(e){} } },
+  render(ok){ const el=this.el; if(!this.on){ el.hidden=true; return; } const s=this.steps[this.i], n=this.steps.length;
+    el.hidden=!!Konto.open; el.classList.toggle('mini',this.mini);
+    if(this.mini){ el.innerHTML=`<button class="tu-pill" data-tu="max" title="Einführung aufklappen">Einführung ${this.i+1}/${n}: ${s.t}</button>`; this.clearHi(); return; }
+    const pct=Math.round((this.i+(ok?1:0))/(n-1)*100);
+    el.innerHTML=`<div class="tu-top"><span class="tu-n">Einführung · Schritt ${this.i+1} von ${n}</span><button class="tu-x" data-tu="min" title="Einklappen" aria-label="Einklappen">–</button><button class="tu-x" data-tu="end" title="Einführung beenden" aria-label="Einführung beenden">×</button></div>`
+      +`<div class="tu-bar" aria-hidden="true"><i style="width:${Math.min(100,pct)}%"></i></div><h4>${s.t}</h4><p>${s.x}</p>${ok?'<p class="tu-ok">Geschafft!</p>':''}`
+      +`<div class="tu-act">${s.skip?`<button class="btn" data-tu="end">${s.skip}</button>`:this.i>0?'<button class="btn" data-tu="back">Zurück</button>':''}`
+      +(ok?'':s.done&&!s.next?'<button class="btn" data-tu="next">Überspringen</button>':`<button class="btn go" data-tu="next">${s.next||'Weiter'}</button>`)+`</div>`;
+    this.hi(); if(this.look&&!el.hidden) this.lookAt(); },
+  // Ring um das Gebäude, um das es gerade geht (im Kartenbild, Weltkoordinaten)
+  mark(c,U,z,S){ const s=this.steps[this.i], b=!this.mini&&s.map&&s.map(); if(!b) return; const t=performance.now()/1000, p=0.5+0.5*Math.sin(t*4), pad=0.7+p*0.5;
+    c.save(); c.strokeStyle=`rgba(227,176,75,${0.55+0.45*p})`; c.lineWidth=(2.2+p*1.6)/z/S; c.setLineDash([7/z/S,4/z/S]);
+    c.strokeRect((b.x-pad)*U,(b.y-pad)*U,(b.w+pad*2)*U,(b.h+pad*2)*U); c.restore(); }
+};
+
+/* =====================================================================
    START & SCHLEIFE
    ===================================================================== */
-function start(seed){
-  newGame(seed); UI.select(null); UI.syncSpeed();
+function start(seed,type){
+  newGame(seed,type); UI.select(null); UI.syncSpeed();
   const z=[...G.buildings.values()][0]; Render.cam.z=Render.vw<600?1.5:2.2; Render.centerOn(z.x+3,z.y+1.5);
 }
 let last=performance.now(), uiT=0;
@@ -6207,6 +6626,6 @@ function frame(now){
 Render.init(); UI.init(); Input.init();
 const firstSeed=randomSeed(); document.getElementById('seed').value=firstSeed; start(firstSeed);
 UI.updateTop(); requestAnimationFrame(frame);
-Konto.init(); Save.init();
+Konto.init(); Save.init(); Tut.init();
 window.__lichtung={ get G(){return G;}, place, step, CONFIG, UI, upgradeBuilding, upgradeWorker, Render, War, Draw, Input, canPlace, footprint, findSpot };
 </script>

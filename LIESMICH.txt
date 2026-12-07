@@ -1,4 +1,4 @@
-Lichtung v3.4.1 · Fassung für eine eigene Webseite
+Lichtung v3.5.0 · Fassung für eine eigene Webseite
 
 INHALT
   index.html     das ganze Spiel in einer Datei
