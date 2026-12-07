@@ -1,0 +1,11 @@
+Schriften in diesem Ordner
+
+  Bricolage Grotesque  (bricolage-*.woff2)       Copyright The Bricolage Grotesque Project Authors
+  Inter                (inter-*.woff2)           Copyright The Inter Project Authors
+  JetBrains Mono       (jetbrains-mono-*.woff2)  Copyright The JetBrains Mono Project Authors
+
+Alle drei stehen unter der SIL Open Font License, Version 1.1:
+  https://openfontlicense.org/open-font-license-official-text/
+Sie dürfen frei benutzt, weitergegeben und mit einer Webseite ausgeliefert werden.
+Hier liegen nur die Zeichensätze „latin“ und „latin-ext“ (deutsche und europäische Buchstaben),
+so wie Google Fonts sie ausliefert.

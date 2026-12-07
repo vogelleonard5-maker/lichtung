@@ -1,0 +1,27 @@
+Lichtung v3.4.1 · Fassung für eine eigene Webseite
+
+INHALT
+  index.html     das ganze Spiel in einer Datei
+  favicon.svg    das Wappen im Browser-Tab
+  fonts/         die drei Schriften (SIL Open Font License, siehe fonts/LIZENZ.txt)
+  LIESMICH.txt   diese Datei
+
+VERÖFFENTLICHEN
+  Netlify: https://app.netlify.com/drop öffnen und die ZIP-Datei (oder den entpackten Ordner)
+  ins Fenster ziehen. Nach ein paar Sekunden ist das Spiel unter einer eigenen Adresse erreichbar.
+  Jeder andere Webspace geht genauso: alle Dateien mit dem Ordner fonts/ hochladen,
+  index.html ist die Startseite. Ein Server-Programm oder eine Datenbank braucht es nicht.
+  Die Seite lädt nichts von fremden Servern, auch keine Schriften von Google.
+
+KONTEN UND SPIELSTÄNDE
+  Auf der eigenen Webseite liegen Konten und Dörfer im Browser des Spielers (localStorage),
+  nur auf diesem Gerät. Jeder Besucher hat dort seine eigenen Konten. Auf einem anderen Gerät,
+  in einem anderen Browser oder unter einer anderen Adresse der Seite gibt es sie nicht.
+  Wer die Browserdaten der Seite löscht, löscht auch Konten und Dörfer.
+  Das Passwort schützt ein Konto vor anderen, die denselben Browser benutzen.
+  Es wird nie im Klartext gespeichert, nur als Prüfwert (PBKDF2 mit SHA-256).
+  Das Dorf speichert sich alle zwei Minuten, beim Abmelden und wenn das Fenster in den Hintergrund geht.
+
+NEUE VERSION
+  Einfach die neue ZIP genauso hochladen. Konten und Dörfer bleiben erhalten,
+  solange die Adresse der Seite gleich bleibt.
